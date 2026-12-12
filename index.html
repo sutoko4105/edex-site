@@ -235,6 +235,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .tap { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
 .tap-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .open-tap { align-self: flex-start; margin-top: 6px; }
+.lab-btns { margin-top: 6px; }
+/* jug lab: the two columns the tama and the ken each stay in */
+.jugfig svg { display: block; width: 100%; height: auto; }
 .soon { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px dashed var(--dim); color: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; border-radius: 2px; margin-top: 6px; }
 .bars { flex: 1 1 300px; min-width: 0; margin: 0; border: 1px solid var(--line); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .bars .cols { display: flex; align-items: flex-end; gap: 12px; height: 150px; border-bottom: 1px solid var(--line-2); }
@@ -520,9 +523,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       <div class="tap-text">
         <p class="eyebrow">Tap Lab</p>
         <h2 id="tap-title"><span class="h-ja l-ja" lang="ja" style="display:block">Tapの壁を、<br>理論で越える。</span><span class="h-en l-en" lang="en" style="display:block">Break the Tap wall.</span></h2>
-        <p class="lead l-ja" lang="ja">Tapは4回できれば十分うまい部類で、10回を超える大人はほとんどいない。Tap Labは、縮尺どおりの図でTapの動きを分解するウェブアプリ。玉・剣先・中皿・重心のどれかひとつに絞って、1回ごとに何が起きているかを確かめられる。自分の動画から測った値を入れれば、図が自分のタップに近づく。お手本の音に合わせる練習もできる。</p>
-        <p class="lead l-en" lang="en">In Tap, four is already good and few adults ever pass ten. Tap Lab is a web app that breaks the motion down in a to-scale drawing. Pick one thing to watch, the tama, spike, base cup or center of gravity, and see what it does on every tap. Enter values from your own video and the drawing moves closer to your tap. You can also practice along with a guide sound.</p>
-        <a class="btn solid open-tap" href="tap-lab.html" data-taplab><span class="l-ja">Tap Labを開く</span><span class="l-en">Open Tap Lab</span> <span aria-hidden="true">→</span></a>
+        <p class="lead l-ja" lang="ja">Tapは4回できれば十分うまい部類で、10回を超える大人はほとんどいない。Tap Labは、縮尺どおりの図でTapの動きを分解するウェブアプリ。玉・剣先・中皿・重心のどれかひとつに絞って、1回ごとに何が起きているかを確かめられる。自分の動画から測った値を入れれば、図が自分のタップに近づく。お手本の音に合わせる練習もできる。3D版では、剣・玉・腕の動きを、選手の目線や横から立体で見られる。</p>
+        <p class="lead l-en" lang="en">In Tap, four is already good and few adults ever pass ten. Tap Lab is a web app that breaks the motion down in a to-scale drawing. Pick one thing to watch, the tama, spike, base cup or center of gravity, and see what it does on every tap. Enter values from your own video and the drawing moves closer to your tap. You can also practice along with a guide sound. The 3D version shows the ken, the tama and the arm in 3D, from the player's own eyes or from the side.</p>
+        <div class="btns lab-btns">
+          <a class="btn solid" href="tap-lab.html" data-taplab><span class="l-ja">Tap Labを開く</span><span class="l-en">Open Tap Lab</span> <span aria-hidden="true">→</span></a>
+          <a class="btn line" href="https://claude.ai/artifact/1ahLAYMwdJBNxFSCdqEmEY"><span class="l-ja">3D版を開く</span><span class="l-en">Open the 3D version</span> <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <figure class="bars">
         <div class="cols" aria-hidden="true">
@@ -532,6 +538,39 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
           <div class="col"><span style="color:var(--fg)">10</span><span style="height:116px;background:var(--fg)"></span></div>
         </div>
         <figcaption><span class="l-ja">回数はだいたい2回ずつ伸びていく。大事なのは、1回ずつをどれだけきれいに当てるか。</span><span class="l-en">Most players climb two taps at a time. How cleanly each tap lands is what counts.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="jug" aria-labelledby="jug-title">
+  <div class="wrap">
+    <div class="tap">
+      <div class="tap-text">
+        <p class="eyebrow">Jug Lab</p>
+        <h2 id="jug-title"><span class="h-ja l-ja" lang="ja" style="display:block">ジャグを、<br>理想の動きから見る。</span><span class="h-en l-en" lang="en" style="display:block">See the juggle at its ideal.</span></h2>
+        <p class="lead l-ja" lang="ja">ジャグは、片手で玉と剣を交互に投げ上げる技。Jug Labは、その理想の動きを立体で見るウェブアプリ。玉と剣はそれぞれ自分の柱の中を上下し、手はその下を行き来する。胸の高さ・正面・横・真上から見比べて、腕のどの関節に負担がかかるかを色と数値で確かめられる。</p>
+        <p class="lead l-en" lang="en">In the juggle, one hand tosses the tama and the ken up in turn. Jug Lab is a web app that shows the ideal motion in 3D: the tama and the ken each rise and fall in their own column, and the hand works beneath them. Compare views from chest height, the front, the side and above, and see which arm joints carry the load, in color and in numbers.</p>
+        <div class="btns lab-btns">
+          <a class="btn solid" href="https://claude.ai/artifact/D2jYAgwpmgGxCGTmNQqKLo"><span class="l-ja">Jug Labを開く</span><span class="l-en">Open Jug Lab</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="bars jugfig">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <rect x="62" y="10" width="66" height="112" rx="2" fill="none" stroke="#3a3a38" stroke-dasharray="4 4"/>
+          <rect x="172" y="10" width="66" height="112" rx="2" fill="none" stroke="#3a3a38" stroke-dasharray="4 4"/>
+          <line x1="95" y1="30" x2="95" y2="112" stroke="#3a3a38" stroke-width="1.5" stroke-dasharray="2 5"/>
+          <line x1="205" y1="22" x2="205" y2="112" stroke="#3a3a38" stroke-width="1.5" stroke-dasharray="2 5"/>
+          <circle cx="95" cy="40" r="11" fill="#a3a3a0"/>
+          <g fill="#ecece8"><path d="M205 46 L208 62 L202 62 Z"/><rect x="202" y="61" width="6" height="40" rx="1.5"/><rect x="189" y="72" width="32" height="8" rx="2"/><rect x="186" y="69" width="5" height="14" rx="1.5"/><rect x="219" y="69" width="5" height="14" rx="1.5"/><path d="M195 99 H215 L212.5 108 H197.5 Z"/></g>
+          <path d="M84 128 Q150 146 216 128" fill="none" stroke="#ecece8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="95" cy="131" r="5" fill="#ecece8"/>
+          <text class="l-ja" x="95" y="156" text-anchor="middle" font-size="11" fill="#a3a3a0">玉</text>
+          <text class="l-ja" x="205" y="156" text-anchor="middle" font-size="11" fill="#a3a3a0">剣</text>
+          <text class="l-en" x="95" y="156" text-anchor="middle" font-size="10" fill="#a3a3a0" font-family="monospace" letter-spacing="1.5">TAMA</text>
+          <text class="l-en" x="205" y="156" text-anchor="middle" font-size="10" fill="#a3a3a0" font-family="monospace" letter-spacing="1.5">KEN</text>
+        </svg>
+        <figcaption><span class="l-ja">理想は、玉と剣がそれぞれ自分の柱の中だけを上下すること。手はその下ぎりぎりを行き来する。</span><span class="l-en">Ideally the tama and the ken each move only up and down in their own column, with the hand working just beneath them.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -598,7 +637,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 
 <script>
 /* Visit counting with GoatCounter: no cookies, no personal data, and only on edexkendama.com.
-   Clicks on shop / SNS / Tap Lab links are counted as events named click/<what>/<where>/<lang>. */
+   Clicks on shop / SNS / Tap Lab / Jug Lab links are counted as events named click/<what>/<where>/<lang>. */
 (function () {
   var CODE = 'edexkendama';  /* GoatCounter site code (the part before .goatcounter.com). Empty = counting off. */
   var on = !!CODE && location.hostname === 'edexkendama.com';
@@ -615,7 +654,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   document.head.appendChild(s);
   var kinds = [[/stores\.jp/, 'buy-stores'], [/fanken\.jp/, 'buy-fanken'], [/instagram\.com/, 'follow-instagram'], [/^#spec$/, 'open-spec'],
                [/\/\/(www\.)?x\.com/, 'follow-x'], [/note\.com/, 'note'], [/^mailto:/, 'contact'],
-               [/tap-lab\.html/, 'open-taplab'], [/v1\.html/, 'open-v1'], [/orilab\.jp/, 'buy-apparel'], [/plaken\.html/, 'open-lineup']];
+               [/tap-lab\.html/, 'open-taplab'], [/v1\.html/, 'open-v1'], [/orilab\.jp/, 'buy-apparel'], [/plaken\.html/, 'open-lineup'],
+               [/1ahLAYMwdJBNxFSCdqEmEY/, 'open-taplab3d'], [/D2jYAgwpmgGxCGTmNQqKLo/, 'open-juglab']];
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
