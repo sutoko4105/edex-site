@@ -157,6 +157,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (min-width: 520px) { .ln-buy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .v2note { margin: 0; padding: 14px 16px; border: 1px solid var(--line-2); font-size: 14px; line-height: 1.75; color: var(--soft); }
 .v2note b { color: var(--fg); }
+.catch > .wrap { padding-block: 56px; }
+.catch h2 .h-ja { word-break: keep-all; }
 .ln-vid { position: relative; margin: 0; width: min(100%, 320px); aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); }
 .ln-vid video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .ln-vid .vplay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 0 22px; border: 0; background: linear-gradient(to top, rgba(10,10,10,0.75), rgba(10,10,10,0) 45%); color: var(--fg); cursor: pointer; font: inherit; }
@@ -281,6 +283,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <span class="pick-body"><svg class="mk" aria-hidden="true"><use href="#mk-ellipse"/></svg><span class="pick-name">ELLIPSE</span><span class="pick-for"><span class="l-ja">ジャグリング</span><span class="l-en">Juggling</span></span></span>
       </a>
     </nav>
+  </div>
+</section>
+
+<section class="band catch" aria-labelledby="catch-title">
+  <div class="wrap">
+    <h2 id="catch-title"><span class="h-ja l-ja" lang="ja" style="display:block">見たことない形。<br>手に持つと、ちゃんとけん玉。</span><span class="h-en l-en" lang="en" style="display:block">A shape you've never seen.<br>In your hand, a real kendama.</span></h2>
   </div>
 </section>
 
