@@ -159,6 +159,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .v2note b { color: var(--fg); }
 .catch > .wrap { padding-block: 56px; }
 .catch h2 .h-ja { word-break: keep-all; }
+.why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+.why-figs { display: flex; gap: 16px; }
+.why-figs figure { flex: 1 1 0; max-width: 200px; margin: 0; padding: 16px 12px 12px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.why-figs svg { width: 100%; max-width: 140px; height: auto; }
+.why-figs figcaption { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); text-align: center; line-height: 1.5; }
+.why-figs figcaption b { display: block; color: var(--fg); font-weight: 600; }
+.why-text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.why-text h3 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; word-break: keep-all; }
+.why-text p { margin: 0; color: var(--soft); max-width: 34em; }
+@media (min-width: 820px) { .why { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; } }
 .ln-vid { position: relative; margin: 0; width: min(100%, 320px); aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); }
 .ln-vid video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .ln-vid .vplay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 0 22px; border: 0; background: linear-gradient(to top, rgba(10,10,10,0.75), rgba(10,10,10,0) 45%); color: var(--fg); cursor: pointer; font: inherit; }
@@ -289,6 +299,19 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 <section class="band catch" aria-labelledby="catch-title">
   <div class="wrap">
     <h2 id="catch-title"><span class="h-ja l-ja" lang="ja" style="display:block">見たことない形。<br>手に持つと、ちゃんとけん玉。</span><span class="h-en l-en" lang="en" style="display:block">A shape you've never seen.<br>In your hand, a real kendama.</span></h2>
+    <div class="why">
+      <div class="why-figs">
+        <figure><svg viewBox="0 0 120 160" aria-hidden="true"><g fill="var(--soft)"><path d="M60 8 L53 30 L67 30 Z"/><rect x="54" y="30" width="12" height="112"/><rect x="48" y="140" width="24" height="10" rx="2"/></g><g transform="translate(0 -14)" fill="var(--muted)"><rect x="30" y="56" width="60" height="16" rx="2"/><path d="M16 48 L32 56 L32 72 L16 80 Z"/><path d="M104 48 L88 56 L88 72 L104 80 Z"/><path d="M50 72 L70 72 L74 82 L46 82 Z"/></g><g stroke="var(--fg)" stroke-width="1.5" fill="none"><path d="M112 36 L112 76"/><path d="M108 40 L112 34 L116 40"/><path d="M108 72 L112 78 L116 72"/></g></svg><figcaption><b><span class="l-ja">木のけん玉</span><span class="l-en">Wood</span></b><span class="l-ja">皿胴＋剣</span><span class="l-en">sarado + ken</span></figcaption></figure>
+        <figure><svg viewBox="0 0 120 160" aria-hidden="true"><g fill="var(--fg)"><path d="M60 8 L53 30 L67 30 Z"/><rect x="54" y="30" width="12" height="112"/><rect x="48" y="140" width="24" height="10" rx="2"/></g><g transform="translate(0 0)" fill="var(--fg)"><rect x="30" y="56" width="60" height="16" rx="2"/><path d="M16 48 L32 56 L32 72 L16 80 Z"/><path d="M104 48 L88 56 L88 72 L104 80 Z"/><path d="M50 72 L70 72 L74 82 L46 82 Z"/></g></svg><figcaption><b>PLAKEN</b><span class="l-ja">ひとつのフレーム</span><span class="l-en">one frame</span></figcaption></figure>
+      </div>
+      <div class="why-text">
+        <h3><span class="h-ja l-ja" lang="ja" style="display:block">木は2つ。PLAKENは1つ。</span><span class="l-en" lang="en" style="display:block">Wood: two parts. PLAKEN: one.</span></h3>
+        <p class="l-ja" lang="ja">木のけん玉は、皿胴と剣を組み合わせて作ります。使ううちに皿胴が抜けてきたり、深く刺さったりして、重心がずれていきます。</p>
+        <p class="l-en" lang="en">A wooden kendama is put together from two parts, the sarado and the ken. With use, the sarado can work loose or sit deeper on the ken, and the balance shifts.</p>
+        <p class="l-ja" lang="ja">PLAKENは、皿胴と剣をひとつのフレームとして作っています。組み合わせる部分がないので、このずれが起きません。</p>
+        <p class="l-en" lang="en">PLAKEN builds the sarado and the ken as one frame. With no joint between them, that shift doesn’t happen.</p>
+      </div>
+    </div>
   </div>
 </section>
 
