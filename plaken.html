@@ -341,6 +341,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
+      <figure class="ln-vid" data-vid="focus-reel">
+        <video src="video/plaken-focus.mp4" poster="video/plaken-focus-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN FOCUS の紹介動画（20秒）" data-label-ja="PLAKEN FOCUS の紹介動画（20秒）" data-label-en="PLAKEN FOCUS video (20 s)"></video>
+        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">FOCUSを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
@@ -373,6 +377,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
+      <figure class="ln-vid" data-vid="ellipse-reel">
+        <video src="video/plaken-ellipse.mp4" poster="video/plaken-ellipse-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-ja="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-en="PLAKEN ELLIPSE video (20 s)"></video>
+        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">ELLIPSEを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
@@ -554,6 +562,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       if (window.edexTrack) window.edexTrack('play/' + (f.getAttribute('data-vid') || 'video'));
     });
     v.addEventListener('ended', function () { v.currentTime = 0; v.load(); v.controls = false; f.classList.remove('playing'); });
+    v.addEventListener('play', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.ln-vid video'), function (o) { if (o !== v && !o.paused) o.pause(); });
+    });
   });
 
   /* ---------- photo viewers: swipe on phones, thumbnails everywhere ---------- */
