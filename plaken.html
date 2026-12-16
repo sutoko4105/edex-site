@@ -157,6 +157,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (min-width: 520px) { .ln-buy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .v2note { margin: 0; padding: 14px 16px; border: 1px solid var(--line-2); font-size: 14px; line-height: 1.75; color: var(--soft); }
 .v2note b { color: var(--fg); }
+.ln-vid { position: relative; margin: 0; width: min(100%, 320px); aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); }
+.ln-vid video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.ln-vid .vplay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 0 22px; border: 0; background: linear-gradient(to top, rgba(10,10,10,0.75), rgba(10,10,10,0) 45%); color: var(--fg); cursor: pointer; font: inherit; }
+.ln-vid.js .vplay { display: flex; }
+.ln-vid .vplay .ic { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--fg); background: rgba(10,10,10,0.45); }
+.ln-vid .vplay .ic svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; }
+.ln-vid .vplay .lb { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--soft); }
+.ln-vid.playing .vplay { display: none; }
 .tolink { align-self: flex-start; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); text-underline-offset: 4px; }
 .tolink:hover { color: var(--fg); }
 
@@ -295,6 +303,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">やや短い</span><span class="l-en">Slightly short</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
+      <figure class="ln-vid" data-vid="axis-reel">
+        <video src="video/plaken-axis.mp4" poster="video/plaken-axis-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN AXIS の紹介動画（20秒）" data-label-ja="PLAKEN AXIS の紹介動画（20秒）" data-label-en="PLAKEN AXIS video (20 s)"></video>
+        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">AXISを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
@@ -530,6 +542,19 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- product videos: poster only until tapped, nothing loads before that ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ln-vid'), function (f) {
+    var v = f.querySelector('video'), b = f.querySelector('.vplay');
+    if (!v || !b) return;
+    v.controls = false; f.classList.add('js');
+    b.addEventListener('click', function () {
+      f.classList.add('playing'); v.controls = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      if (window.edexTrack) window.edexTrack('play/' + (f.getAttribute('data-vid') || 'video'));
+    });
+    v.addEventListener('ended', function () { v.currentTime = 0; v.load(); v.controls = false; f.classList.remove('playing'); });
+  });
 
   /* ---------- photo viewers: swipe on phones, thumbnails everywhere ---------- */
   var VIEWS = [['正面', 'Front'], ['側面', 'Side'], ['背面', 'Back'], ['側面', 'Side'], ['上から', 'From above'], ['下から', 'From below']];
