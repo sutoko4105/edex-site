@@ -120,6 +120,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (min-width: 860px) {
   .ln > .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
   .ln .gal { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
+  .ln .ln-hero { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
 }
 .gal { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .gal-view { position: relative; }
@@ -177,6 +178,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .ln-vid .vplay .ic svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; }
 .ln-vid .vplay .lb { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--soft); }
 .ln-vid.playing .vplay { display: none; }
+.ln-vid.ln-hero { width: min(100%, 400px, calc((100svh - 48px) * 9 / 16)); margin-inline: auto; }
 .tolink { align-self: flex-start; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); text-underline-offset: 4px; }
 .tolink:hover { color: var(--fg); }
 
@@ -318,7 +320,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 <!-- AXIS -->
 <section class="band ln" id="axis" aria-labelledby="axis-title">
   <div class="wrap">
-    <div class="gal" data-line="axis" data-name="PLAKEN AXIS"></div>
+    <figure class="ln-vid ln-hero" data-vid="axis-reel">
+      <video src="video/plaken-axis-photo.mp4" poster="video/plaken-axis-photo-poster.webp" preload="none" playsinline controls width="1080" height="1920" aria-label="PLAKEN AXIS の紹介動画（20秒）" data-label-ja="PLAKEN AXIS の紹介動画（20秒）" data-label-en="PLAKEN AXIS video (20 s)"></video>
+      <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+    </figure>
     <div class="ln-text">
       <div class="ln-head">
         <svg class="mk" aria-hidden="true"><use href="#mk-axis"/></svg>
@@ -334,10 +339,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">やや短い</span><span class="l-en">Slightly short</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
-      <figure class="ln-vid" data-vid="axis-reel">
-        <video src="video/plaken-axis.mp4" poster="video/plaken-axis-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN AXIS の紹介動画（20秒）" data-label-ja="PLAKEN AXIS の紹介動画（20秒）" data-label-en="PLAKEN AXIS video (20 s)"></video>
-        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
-      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">AXISを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
@@ -356,7 +357,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 <!-- FOCUS -->
 <section class="band ln" id="focus" aria-labelledby="focus-title">
   <div class="wrap">
-    <div class="gal" data-line="focus" data-name="PLAKEN FOCUS"></div>
+    <figure class="ln-vid ln-hero" data-vid="focus-reel">
+      <video src="video/plaken-focus-photo.mp4" poster="video/plaken-focus-photo-poster.webp" preload="none" playsinline controls width="1080" height="1920" aria-label="PLAKEN FOCUS の紹介動画（20秒）" data-label-ja="PLAKEN FOCUS の紹介動画（20秒）" data-label-en="PLAKEN FOCUS video (20 s)"></video>
+      <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+    </figure>
     <div class="ln-text">
       <div class="ln-head">
         <svg class="mk" aria-hidden="true"><use href="#mk-focus"/></svg>
@@ -372,10 +376,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
-      <figure class="ln-vid" data-vid="focus-reel">
-        <video src="video/plaken-focus.mp4" poster="video/plaken-focus-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN FOCUS の紹介動画（20秒）" data-label-ja="PLAKEN FOCUS の紹介動画（20秒）" data-label-en="PLAKEN FOCUS video (20 s)"></video>
-        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
-      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">FOCUSを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
@@ -392,7 +392,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 <!-- ELLIPSE -->
 <section class="band ln" id="ellipse" aria-labelledby="ellipse-title">
   <div class="wrap">
-    <div class="gal" data-line="ellipse" data-name="PLAKEN ELLIPSE"></div>
+    <figure class="ln-vid ln-hero" data-vid="ellipse-reel">
+      <video src="video/plaken-ellipse-photo.mp4" poster="video/plaken-ellipse-photo-poster.webp" preload="none" playsinline controls width="1080" height="1920" aria-label="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-ja="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-en="PLAKEN ELLIPSE video (20 s)"></video>
+      <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
+    </figure>
     <div class="ln-text">
       <div class="ln-head">
         <svg class="mk" aria-hidden="true"><use href="#mk-ellipse"/></svg>
@@ -408,10 +411,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
         <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（剣のみ）</span><span class="l-en">¥5,500 (ken only)</span></dd></div>
       </dl>
-      <figure class="ln-vid" data-vid="ellipse-reel">
-        <video src="video/plaken-ellipse.mp4" poster="video/plaken-ellipse-poster.webp" preload="none" playsinline controls width="720" height="1280" aria-label="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-ja="PLAKEN ELLIPSE の紹介動画（20秒）" data-label-en="PLAKEN ELLIPSE video (20 s)"></video>
-        <button type="button" class="vplay"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="lb"><span class="l-ja">動画を見る · 0:20 · 音あり</span><span class="l-en">Play video · 0:20 · sound on</span></span></button>
-      </figure>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/">ELLIPSEを買う</a>
         <a class="btn line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">海外の方は FANKEN へ</a>
