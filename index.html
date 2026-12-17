@@ -73,7 +73,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .head-r { display: flex; align-items: center; gap: 10px; }
 .taplink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid #333331; border-radius: 3px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--fg); text-decoration: none; white-space: nowrap; }
 .taplink:hover { border-color: var(--muted); }
-#spec { scroll-margin-top: 16px; }
 /* narrow phones: keep the full logo (mark + wordmark) and the buttons side by side without touching */
 .logo, .logo img { flex: none; }
 @media (max-width: 389px) { .logo { gap: 8px; } .logo .word { height: 11px; } .head { gap: 10px; } .head-r { gap: 6px; } .taplink { padding: 0 9px; } }
@@ -106,13 +105,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .hero h1 .h-en { font-size: clamp(46px, 6.5vw, 88px); line-height: 0.96; }
 .hero h1 .h-ja { font-size: clamp(34px, 5.2vw, 66px); line-height: 1.25; }
 
-/* shortcuts under the header: reach each part of the page in one tap */
-.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 0 12px; }
+/* shortcuts bar: stays pinned at the top while scrolling, so any part of the page is one tap away */
+.jumpbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(10,10,10,0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
 .jump::-webkit-scrollbar { display: none; }
-.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 20px; font-size: 14px; line-height: 1.2; color: var(--soft); text-decoration: none; white-space: nowrap; }
+.jump a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 18px; font-size: 14px; line-height: 1.2; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .jump a:hover { color: var(--fg); border-color: var(--muted); }
+@media (max-width: 599px) { .jump { gap: 6px; padding-block: 6px; } .jump a { min-height: 32px; padding: 0 11px; font-size: 13px; } }
 html { scroll-behavior: smooth; }
-.band, #lineup { scroll-margin-top: 8px; }
+/* land section tops just below the pinned bar (bar is about 53px tall, 45px on phones) */
+.band, #lineup, #spec { scroll-margin-top: 64px; }
+@media (max-width: 599px) { .band, #lineup, #spec { scroll-margin-top: 54px; } }
 
 /* structure: the stills from the old 3D scroll, kept as faint watermarks behind each point */
 .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -244,20 +247,22 @@ html { scroll-behavior: smooth; }
       </div>
     </div>
   </div>
-  <nav class="wrap jump" id="jump" aria-label="Page / ページ内">
+</header>
+<nav class="jumpbar" id="jump" aria-label="Page / ページ内">
+  <div class="wrap jump">
     <a href="#structure"><span class="l-ja">構造</span><span class="l-en">Inside</span></a>
     <a href="plaken.html" data-lineup><span class="l-ja">3つのライン</span><span class="l-en">The 3 lines</span></a>
     <a href="#log"><span class="l-ja">開発ログ</span><span class="l-en">Dev log</span></a>
     <a href="#tap"><span class="l-ja">Tap Lab</span><span class="l-en">Tap Lab</span></a>
     <a href="#buy"><span class="l-ja">購入</span><span class="l-en">Buy</span></a>
     <a href="#follow"><span class="l-ja">SNS・お問い合わせ</span><span class="l-en">Follow &amp; contact</span></a>
-  </nav>
-</header>
+  </div>
+</nav>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="hero-photo trio-wrap">
-      <a href="plaken.html" data-lineup><img class="trio" src="img/plaken/hero-trio.webp" width="1600" height="970" loading="eager" fetchpriority="high" data-alt-ja="PLAKEN AXIS・FOCUS・ELLIPSE の3本を並べた写真" data-alt-en="PLAKEN AXIS, FOCUS and ELLIPSE side by side" alt=""></a>
+    <a href="plaken.html" data-lineup><img class="trio" src="img/plaken/hero-trio.webp" width="1600" height="970" loading="eager" fetchpriority="high" data-alt-ja="PLAKEN AXIS・FOCUS・ELLIPSE の3本を並べた写真" data-alt-en="PLAKEN AXIS, FOCUS and ELLIPSE side by side" alt=""></a>
     </div>
     <div class="hero-text">
       <a class="newline" href="plaken.html" data-lineup><span><span class="l-ja">2026/11/23 FOCUS・ELLIPSE 発売、AXISは新デザインに →</span><span class="l-en">23 Nov 2026: FOCUS and ELLIPSE are out, and AXIS gets a new look →</span></span></a>
