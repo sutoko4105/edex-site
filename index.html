@@ -117,7 +117,7 @@ html { scroll-behavior: smooth; }
 /* structure: the stills from the old 3D scroll, kept as faint watermarks behind each point */
 .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .part { position: relative; overflow: hidden; isolation: isolate; min-height: 260px; padding: 24px 20px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
-.part .wm { position: absolute; z-index: -1; top: -6%; right: -14%; width: 72%; height: auto; opacity: 0.28; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%); mask-image: linear-gradient(to left, #000 35%, transparent 95%); }
+.part .wm { position: absolute; z-index: -1; top: -6%; right: -14%; width: 72%; height: auto; opacity: 0.14; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%); mask-image: linear-gradient(to left, #000 35%, transparent 95%); }
 .part .num { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
 .part h3 { margin: 0; }
 .part h3.h-en { font-size: 30px; line-height: 1.05; }
