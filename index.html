@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
 <style>
-/* Layout: one long dark page. Real photo hero, then a full-screen sticky scroll stage (rendered frames), then plain bands: log, Tap Lab, buy, follow. Single dark look by choice, matching the product photos. */
+/* Layout: one long dark page. Real photo hero with shortcut links, then plain bands with normal scrolling: structure (rendered stills as faint watermarks), log, Tap Lab, buy, follow. Single dark look by choice, matching the product photos. */
 :root {
   --ground: #0a0a0a;
   --surface: #0f0f0f;
@@ -106,76 +106,29 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .hero h1 .h-en { font-size: clamp(46px, 6.5vw, 88px); line-height: 0.96; }
 .hero h1 .h-ja { font-size: clamp(34px, 5.2vw, 66px); line-height: 1.25; }
 
-/* scroll stage */
-.track { position: relative; height: 1300vh; border-top: 1px solid #222220; }
-.stage { position: sticky; top: env(safe-area-inset-top, 0px); height: calc(100vh - env(safe-area-inset-top, 0px)); height: calc(100svh - env(safe-area-inset-top, 0px)); overflow: hidden; background: var(--ground); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 54%; background: linear-gradient(to top, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.78) 40%, rgba(10,10,10,0.35) 72%, rgba(10,10,10,0) 100%); pointer-events: none; }
-/* progress: one segment per step; the current one fills as you scroll */
-.segs { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; gap: 3px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
-.segs i { flex: 1; height: 3px; border-radius: 2px; background: rgba(242,242,240,0.2); overflow: hidden; }
-.segs i b { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
-.sbar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.sbar .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 6px 10px 6px 0; margin: -6px 0; border-radius: 2px; -webkit-tap-highlight-color: transparent; }  /* tap to go back to the top */
-.sbar .brand:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.sbar .brand .mark { height: 32px; width: auto; }
-.sbar .brand .word { height: 12px; width: auto; }
-.sbar .right { display: flex; align-items: center; gap: 14px; }
-.step { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.skip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 2px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); text-decoration: none; background: rgba(10,10,10,0.5); transition: opacity 0.3s; }
-.skip:hover { color: var(--fg); border-color: var(--muted); }
-.cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; pointer-events: none; }
-.cap.on { opacity: 1; transform: none; pointer-events: auto; }
-.cap .inner { max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
-.cap h2 { margin: 0; }
-.cap h2.h-en { font-size: clamp(34px, 8vw, 60px); line-height: 1; }
-.cap h2.h-ja { font-size: clamp(26px, 6.6vw, 48px); line-height: 1.2; }
-.cap p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.8; max-width: 34em; }
-.cap .touch { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line-2); color: var(--fg); font-weight: 500; font-size: 16px; }
-.cap .price { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
-.cap .buy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
-.cap .buy .btn { padding: 0 12px; }
-.cap .buy .btn.line { grid-column: 1 / -1; }
-/* first caption: says what to do with your finger (phones) or the wheel (mouse) */
-.cap .hint { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-weight: 500; }
-.hint .pill { flex: none; position: relative; width: 22px; height: 36px; border: 1.5px solid rgba(242,242,240,0.75); border-radius: 11px; }
-.hint .pill::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--fg); animation: hint-up 1.5s ease-in-out infinite; }
-@keyframes hint-up { 0% { transform: translateY(16px); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
-@keyframes hint-down { 0% { transform: translateY(0); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
-.hint .t-mouse { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .hint .pill::after { animation-name: hint-down; }
-  .hint .t-touch { display: none; }
-  .hint .t-mouse { display: inline; }
-}
-@media (prefers-reduced-motion: reduce) { .hint .pill::after { animation: none; transform: translateY(8px); } }
-/* next cue: tells you scrolling brings the next explanation; tap to jump to it */
-.cue { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 3; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100% - 2 * max(20px, env(safe-area-inset-left, 0px))); min-height: 44px; margin: 0; padding: 0 12px 0 0; border: 0; background: none; color: var(--soft); font-family: var(--body); font-size: 13px; line-height: 1.3; text-align: left; cursor: pointer; transition: opacity 0.35s; -webkit-tap-highlight-color: transparent; }
-.cue.off { opacity: 0; pointer-events: none; }
-.cue-arrow { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid rgba(242,242,240,0.45); border-radius: 50%; font-family: var(--mono); font-size: 14px; color: var(--fg); animation: cue-bob 1.6s ease-in-out infinite; }
-@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
-.cue-label { flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); white-space: nowrap; }
-.cue-title { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.cue:hover .cue-title, .cue:focus-visible .cue-title { color: var(--fg); }
-.cue:hover .cue-arrow { border-color: var(--fg); }
-.cue:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .cue-arrow { animation: none; } }
-/* keep text layers off the canvas repaint path (the canvas changes every frame) */
-.cap, .cue { will-change: opacity, transform; }
-.stage::after { will-change: transform; }
-/* short phones (iPhone SE and smaller): tighter captions so they clash less with the model; a soft shadow keeps text readable where they still overlap */
-.cap h2, .cap p, .cap .eyebrow { text-shadow: 0 0 14px rgba(10,10,10,0.85), 0 1px 2px rgba(10,10,10,0.9); }
-@media (max-height: 700px) and (max-width: 600px) {
-  .cap { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
-  .cap .inner { gap: 7px; }
-  .cap h2.h-en { font-size: 30px; }
-  .cap h2.h-ja { font-size: 24px; }
-  .cap p { font-size: 14px; line-height: 1.6; }
-  .cap .touch { margin-top: 2px; padding-top: 8px; font-size: 15px; }
-  .cue { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
-  .cue-title { -webkit-line-clamp: 1; }
-}
-.sload { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--muted); z-index: 1; }
+/* shortcuts under the header: reach each part of the page in one tap */
+.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 0 12px; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 20px; font-size: 14px; line-height: 1.2; color: var(--soft); text-decoration: none; white-space: nowrap; }
+.jump a:hover { color: var(--fg); border-color: var(--muted); }
+html { scroll-behavior: smooth; }
+.band, #lineup { scroll-margin-top: 8px; }
+
+/* structure: the stills from the old 3D scroll, kept as faint watermarks behind each point */
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.part { position: relative; overflow: hidden; isolation: isolate; min-height: 260px; padding: 24px 20px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.part .wm { position: absolute; z-index: -1; top: -6%; right: -14%; width: 72%; height: auto; opacity: 0.28; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%); mask-image: linear-gradient(to left, #000 35%, transparent 95%); }
+.part .num { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+.part h3 { margin: 0; }
+.part h3.h-en { font-size: 30px; line-height: 1.05; }
+.part h3.h-ja { font-size: 24px; line-height: 1.35; }
+.part p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.8; max-width: 34em; text-shadow: 0 0 12px rgba(15,15,15,0.9); }
+.part .num, .part h3 { text-shadow: 0 0 12px rgba(15,15,15,0.9); }
+.band .touch { margin: 0; color: var(--fg); font-weight: 500; }
+.getit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px; border: 1px solid var(--line-2); }
+.getit .h-en { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1; }
+.getit .price { margin: 6px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+.getit .btns { flex: 0 1 auto; }
 
 /* bands */
 .band { border-top: 1px solid #222220; }
@@ -273,7 +226,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .foot .fine .mono { font-family: var(--mono); letter-spacing: 0.06em; }
 
 .gc-note { display: none; } html.gc-on .gc-note:not(.l-en), html.gc-on[data-lang="en"] .gc-note.l-en { display: block; }
-@media (prefers-reduced-motion: reduce) { .cap { transition: none; transform: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -291,6 +244,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       </div>
     </div>
   </div>
+  <nav class="wrap jump" id="jump" aria-label="Page / ページ内">
+    <a href="#structure"><span class="l-ja">構造</span><span class="l-en">Inside</span></a>
+    <a href="plaken.html" data-lineup><span class="l-ja">3つのライン</span><span class="l-en">The 3 lines</span></a>
+    <a href="#log"><span class="l-ja">開発ログ</span><span class="l-en">Dev log</span></a>
+    <a href="#tap"><span class="l-ja">Tap Lab</span><span class="l-en">Tap Lab</span></a>
+    <a href="#buy"><span class="l-ja">購入</span><span class="l-en">Buy</span></a>
+    <a href="#follow"><span class="l-ja">SNS・お問い合わせ</span><span class="l-en">Follow &amp; contact</span></a>
+  </nav>
 </header>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -320,113 +281,79 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   </div>
 </section>
 
-<div class="track" id="structure">
-  <div class="stage" id="stage">
-    <canvas id="cv" role="img" data-label-ja="PLAKEN HOLLOW Frame（V2）の3D映像。スクロールで分解し、皿・ルナホール・ストリングホールを見せる" data-label-en="3D view of PLAKEN HOLLOW Frame (V2). Scrolling takes it apart and shows the cups, luna hole and string holes"></canvas>
-    <div class="sload" id="sload" hidden><span class="l-ja">読み込み中…</span><span class="l-en">Loading…</span></div>
-    <div class="segs" id="segs" aria-hidden="true"></div>
-    <div class="sbar">
-      <a class="brand" href="#top" aria-label="EDEX Kendama"><img class="mark" src="img/edex-mark-white.png" alt=""><img class="word" src="img/edex-wordmark-white.png" alt=""></a>
-      <div class="right">
-        <span class="step" id="step" aria-hidden="true">01 / 07</span>
-        <a class="skip" id="skip" href="#log"><span class="l-ja">スキップ ↓</span><span class="l-en">SKIP ↓</span></a>
-      </div>
+<section class="band" id="structure" aria-labelledby="structure-title">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">PLAKEN HOLLOW Frame</p>
+      <h2 id="structure-title"><span class="h-ja l-ja" lang="ja" style="display:block">分解して、見てみる。</span><span class="h-en l-en" lang="en" style="display:block">Let’s take it apart.</span></h2>
+      <p class="lead l-ja" lang="ja">AXISの中身を5つに分けて。FOCUS・ELLIPSEも同じ構造です。</p>
+      <p class="lead l-en" lang="en">Inside AXIS, in five parts. FOCUS and ELLIPSE share the same structure.</p>
     </div>
-
-    <section class="cap" data-from="0" data-to="15" data-step="01">
-      <div class="inner">
-        <p class="eyebrow">PLAKEN HOLLOW Frame</p>
-        <h2 class="h-ja l-ja" lang="ja">分解して、見てみる。</h2>
-        <h2 class="h-en l-en" lang="en">Let’s take it apart.</h2>
-        <p class="hint"><span class="pill" aria-hidden="true"></span><span>
-          <span class="l-ja t-touch" lang="ja">上にスワイプで、ひとつずつ分解します。</span>
-          <span class="l-ja t-mouse" lang="ja">スクロールで、ひとつずつ分解します。</span>
-          <span class="l-en t-touch" lang="en">Swipe up to take it apart.</span>
-          <span class="l-en t-mouse" lang="en">Scroll to take it apart.</span>
-        </span></p>
-      </div>
-    </section>
-    <section class="cap" data-from="16" data-to="37" data-step="02">
-      <div class="inner">
-        <p class="eyebrow">Frame</p>
-        <h2 class="h-ja l-ja" lang="ja">皿胴と剣が、<br>ひとつのフレーム。</h2>
-        <h2 class="h-en l-en" lang="en">Sarado and ken, one frame.</h2>
+    <div class="parts">
+      <article class="part">
+        <img class="wm" src="frames/v2/f027.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <p class="num">01 · Frame</p>
+        <h3 class="h-ja l-ja" lang="ja">皿胴と剣が、ひとつのフレーム。</h3>
+        <h3 class="h-en l-en" lang="en">Sarado and ken, one frame.</h3>
         <p class="l-ja" lang="ja">皿胴と剣軸を、ひとつの部品として作っている。木のけん玉のように皿胴がゆるまないので、重心がぶれない。付け根は段差なくつないで、風車で指が通る道をなめらかにした。</p>
         <p class="l-en" lang="en">The sarado and the ken shaft are made as a single part. Nothing can work loose the way a wooden sarado can, so the balance stays put. The joint flows without a step, so your finger slides straight through a gunslinger.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="38" data-to="58" data-step="03">
-      <div class="inner">
-        <p class="eyebrow">Hollow</p>
-        <h2 class="h-ja l-ja" lang="ja">上から見ると、<br>えぐれている。</h2>
-        <h2 class="h-en l-en" lang="en">Scooped out, seen from above.</h2>
+      </article>
+      <article class="part">
+        <img class="wm" src="frames/v2/f048.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <p class="num">02 · Hollow</p>
+        <h3 class="h-ja l-ja" lang="ja">上から見ると、えぐれている。</h3>
+        <h3 class="h-en l-en" lang="en">Scooped out, seen from above.</h3>
         <p class="l-ja" lang="ja">要らないところを抜いて、重さを回転する面の近くに寄せた。回したときに、ぶれにくくするため。</p>
         <p class="l-en" lang="en">What isn’t needed is taken away, and the weight sits close to the plane it spins in, so it wobbles less when it turns.</p>
         <p class="l-ja" lang="ja">なめらかな付け根と、このえぐれ。現行の実用的なけん玉では、ほかに見ない形。</p>
         <p class="l-en" lang="en">That seamless joint and this scoop, together: a shape you won’t see on other kendama made for real play today.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="59" data-to="85" data-step="04" data-stop="83">
-      <div class="inner">
-        <p class="eyebrow">TPU cups</p>
-        <h2 class="h-ja l-ja" lang="ja">皿は、TPU。</h2>
-        <h2 class="h-en l-en" lang="en">The cups are TPU.</h2>
+      </article>
+      <article class="part">
+        <img class="wm" src="frames/v2/f083.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <p class="num">03 · TPU cups</p>
+        <h3 class="h-ja l-ja" lang="ja">皿は、TPU。</h3>
+        <h3 class="h-en l-en" lang="en">The cups are TPU.</h3>
         <p class="l-ja" lang="ja">PLAだけでは硬すぎて、技がやりづらい。皿をTPUにして当たりをやわらげ、剣を守るダンパーにもしている。</p>
         <p class="l-en" lang="en">All-PLA cups are too hard, and tricks get tougher. TPU softens the contact and works as a damper that protects the ken.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="86" data-to="111" data-step="05" data-stop="107">
-      <div class="inner">
-        <p class="eyebrow">Luna hole</p>
-        <h2 class="h-ja l-ja" lang="ja">中皿の奥に、<br>ルナホール。</h2>
-        <h2 class="h-en l-en" lang="en">Inside the base cup: the luna hole.</h2>
+      </article>
+      <article class="part">
+        <img class="wm" src="frames/v2/f123.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <p class="num">04 · Luna hole</p>
+        <h3 class="h-ja l-ja" lang="ja">中皿の奥に、ルナホール。</h3>
+        <h3 class="h-en l-en" lang="en">Inside the base cup: the luna hole.</h3>
         <p class="l-ja" lang="ja">中皿を外すと、深い空洞がある。</p>
         <p class="l-en" lang="en">Take off the base cup and there’s a deep cavity.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="112" data-to="127" data-step="05" data-stop="123">
-      <div class="inner">
-        <p class="eyebrow">Luna hole</p>
-        <h2 class="h-ja l-ja" lang="ja">ふさいで、<br>完成する。</h2>
-        <h2 class="h-en l-en" lang="en">Complete once it’s filled.</h2>
         <p class="l-ja" lang="ja">ルナホールは、TPUの中皿でふさぐことを前提に大きさを決めている。あとから蓋をするのではなく、ふさいだ後の重さまで重量配分に組み込んでいる。</p>
         <p class="l-en" lang="en">The luna hole is sized from the start for the TPU base cup that fills it. It isn’t capped as an afterthought: the weight after filling is part of the balance.</p>
-        <p class="touch l-ja" lang="ja">この先は、手に取って確かめて。</p>
-        <p class="touch l-en" lang="en">The rest, you’ll have to feel for yourself.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="128" data-to="149" data-step="06" data-stop="147">
-      <div class="inner">
-        <p class="eyebrow">Quick tune</p>
-        <h2 class="h-ja l-ja" lang="ja">2つのストリングホール。</h2>
-        <h2 class="h-en l-en" lang="en">Two string holes.</h2>
+      </article>
+      <article class="part">
+        <img class="wm" src="frames/v2/f147.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <p class="num">05 · Quick tune</p>
+        <h3 class="h-ja l-ja" lang="ja">2つのストリングホール。</h3>
+        <h3 class="h-en l-en" lang="en">Two string holes.</h3>
         <p class="l-ja" lang="ja">まっすぐ抜ける穴と、斜めに抜ける穴。紐の長さを簡単に変えられる。</p>
         <p class="l-en" lang="en">One runs straight through, one at an angle. Adjusting string length is easy.</p>
-      </div>
-    </section>
-    <section class="cap" data-from="150" data-to="161" data-step="07" data-stop="161" data-next-ja="3つのラインから選ぶ" data-next-en="Pick one of three lines">
-      <div class="inner">
-        <p class="eyebrow">Get PLAKEN</p>
-        <h2 class="h-en">AXIS&nbsp;· FOCUS&nbsp;· ELLIPSE</h2>
+      </article>
+    </div>
+    <p class="touch l-ja" lang="ja">この先は、手に取って確かめて。</p>
+    <p class="touch l-en" lang="en">The rest, you’ll have to feel for yourself.</p>
+    <div class="getit" id="lineup">
+      <div>
+        <p class="h-en">AXIS&nbsp;· FOCUS&nbsp;· ELLIPSE</p>
         <p class="price l-ja" lang="ja">中の構造は3本とも同じ。各 ¥5,500（剣のみ）</p>
         <p class="price l-en" lang="en">The same structure inside all three. ¥5,500 each (ken only)</p>
-        <div class="buy l-ja">
-          <a class="btn solid" href="plaken.html" data-lineup>3つのラインを見る</a>
-          <a class="btn line" href="https://edex-kendama.stores.jp/">購入する</a>
-        </div>
-        <div class="buy l-en">
-          <a class="btn solid" href="plaken.html" data-lineup>See the three lines</a>
-          <a class="btn line" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
-        </div>
       </div>
-    </section>
-    <button class="cue off" id="cue" type="button">
-      <span class="cue-arrow" aria-hidden="true">↓</span>
-      <span class="cue-label">NEXT <span id="cue-num">02</span></span>
-      <span class="cue-title"><span class="l-ja" lang="ja" id="cue-ja"></span><span class="l-en" lang="en" id="cue-en"></span></span>
-    </button>
+      <div class="btns l-ja">
+        <a class="btn solid" href="plaken.html" data-lineup>3つのラインを見る</a>
+        <a class="btn line" href="https://edex-kendama.stores.jp/">購入する</a>
+      </div>
+      <div class="btns l-en">
+        <a class="btn solid" href="plaken.html" data-lineup>See the three lines</a>
+        <a class="btn line" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <section class="band" id="log" aria-labelledby="log-title">
   <div class="wrap">
@@ -627,8 +554,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   <div class="wrap">
     <img class="stack" src="img/edex-stack-white.png" alt="EDEX Kendama" width="426" height="480">
     <div class="fine">
-      <p class="l-ja" lang="ja">スクロールの画像は3Dモデルから描いたものです。実物は積層の跡や色の出方が少し異なります。</p>
-      <p class="l-en" lang="en">The scroll images are rendered from the 3D model. Real units show layer lines and slight color differences.</p>
+      <p class="l-ja" lang="ja">構造の画像は3Dモデルから描いたものです。実物は積層の跡や色の出方が少し異なります。</p>
+      <p class="l-en" lang="en">The structure images are rendered from the 3D model. Real units show layer lines and slight color differences.</p>
       <p class="gc-note l-ja" lang="ja">訪問数は、クッキーを使わないアクセス解析（GoatCounter）で数えています。個人を特定する情報は集めていません。</p>
       <p class="gc-note l-en" lang="en">Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
       <p class="mono">edexkendama.com · © 2026 EDEX Kendama</p>
@@ -662,7 +589,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     var href = a.getAttribute('href'), kind = null;
     for (var i = 0; i < kinds.length; i++) if (kinds[i][0].test(href)) { kind = kinds[i][1]; break; }
     if (!kind) return;
-    var sec = a.closest('.track, section:not(.cap), header, footer');
+    var sec = a.closest('section, nav, header, footer');
     var where = sec ? (sec.id || (sec.className || '').split(' ')[0] || sec.tagName.toLowerCase()) : 'page';
     window.edexTrack('click/' + kind + '/' + where);
   }, true);
@@ -721,223 +648,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 
   applyLang(root.getAttribute('data-lang') || 'ja');
 
-  /* ---------- scroll stage ---------- */
-  var N = 162;
-  var track = document.getElementById('structure'), stage = document.getElementById('stage');
-  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var segsEl = document.getElementById('segs'), stepEl = document.getElementById('step');
-  var cue = document.getElementById('cue'), cueNum = document.getElementById('cue-num'), cueJa = document.getElementById('cue-ja'), cueEn = document.getElementById('cue-en'), cueFor = null, skip = document.getElementById('skip'), sload = document.getElementById('sload');
-  var caps = Array.prototype.slice.call(document.querySelectorAll('.cap'));
-  var imgs = new Array(N), ready = new Array(N), current = 0, drawn = -1, started = false, near = false;
-  var bmp = new Array(N), bmpBusy = new Array(N), keepLo = 0, keepHi = -1, pathLo = 0, pathHi = -1, canBmp = typeof createImageBitmap === 'function';
-
-  /* The first LEAD frames play while the stage is still scrolling into view, so the model
-     already answers the finger before the stage pins. The rest play while it is pinned. */
-  var LEAD = 10, pinTop = 0;
-  function geo() {
-    return { top: track.getBoundingClientRect().top - pinTop,            /* 0 = the moment the stage pins */
-             span: Math.max(track.offsetHeight - stage.offsetHeight, 1),  /* scroll distance while pinned */
-             rise: Math.max(window.innerHeight - pinTop, 1) };            /* first sight -> pinned */
-  }
-  function clamp01(v) { return Math.min(Math.max(v, 0), 1); }
-  function scrollFrame() {  /* scroll position -> frame (fractional) */
-    var g = geo();
-    if (g.top > 0) return LEAD * clamp01(1 - g.top / g.rise);
-    return LEAD + clamp01(-g.top / g.span) * (N - 1 - LEAD);
-  }
-  /* progress segments, one per step (two captions share step 05) */
-  var segs = [];
-  caps.forEach(function (c) {
-    var s = c.getAttribute('data-step');
-    if (segs.length && segs[segs.length - 1].s === s) return;
-    var i = document.createElement('i'), b = document.createElement('b');
-    i.appendChild(b); segsEl.appendChild(i);
-    segs.push({ s: s, a: +c.getAttribute('data-from'), el: b });
-  });
-
-  function pad(i) { return ('00' + i).slice(-3); }
-  function start() {
-    if (started) return; started = true;
-    var next = 1, active = 0, MAX = 6;
-    function one(i) {
-      active++;
-      var im = new Image(); im.decoding = 'async';
-      im.onload = function () { ready[i] = true; active--; if (inKeep(i)) decode(i); if (drawn < 0 || Math.abs(i - current) <= 2) draw(true); pump(); };
-      im.onerror = function () { active--; pump(); };
-      im.src = 'frames/v2/f' + pad(i) + '.webp'; imgs[i] = im;
-    }
-    function pump() { while (active < MAX && next < N) one(next++); }
-    one(0); pump();
-  }
-  /* load only after the top of the page is done and the stage is getting close */
-  var pageLoaded = document.readyState === 'complete';
-  function maybeStart() { if (pageLoaded && near) start(); }
-  window.addEventListener('load', function () { pageLoaded = true; maybeStart(); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { near = true; maybeStart(); io.disconnect(); } });
-    }, { rootMargin: '0px 0px 75% 0px' });
-    io.observe(track);
-  } else { near = true; maybeStart(); }
-
-  /* Decoded frames. iPhone Safari throws decoded images away to save memory and decodes them
-     again on every draw, which made the stage stutter. Keep decoded copies only for the frames
-     near the current one (and along a NEXT jump) and release the others: each is ~4 MB. */
-  function inKeep(i) { return (i >= keepLo && i <= keepHi) || (i >= pathLo && i <= pathHi); }
-  function decode(i) {
-    if (!canBmp || !ready[i] || bmp[i] || bmpBusy[i]) return;
-    bmpBusy[i] = true;
-    createImageBitmap(imgs[i]).then(function (b) {
-      bmpBusy[i] = false;
-      if (!inKeep(i)) { if (b.close) b.close(); return; }
-      bmp[i] = b;
-    }, function () { bmpBusy[i] = false; canBmp = false; });
-  }
-  function keep(lo, hi) {
-    keepLo = Math.max(0, lo); keepHi = Math.min(N - 1, hi);
-    for (var i = 0; i < N; i++) {
-      if (inKeep(i)) decode(i);
-      else if (bmp[i]) { if (bmp[i].close) bmp[i].close(); bmp[i] = null; }
-    }
-  }
-  function pathReady() {
-    for (var i = Math.max(0, pathLo); i <= Math.min(N - 1, pathHi); i++) if (ready[i] && !bmp[i] && canBmp) return false;
-    return true;
-  }
-  function nearest(i) {
-    for (var d = 0; d < N; d++) {
-      if (i - d >= 0 && ready[i - d]) return i - d;
-      if (i + d < N && ready[i + d]) return i + d;
-    }
-    return -1;
-  }
-  function size() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.max(1, Math.round(cv.clientWidth * dpr)); cv.height = Math.max(1, Math.round(cv.clientHeight * dpr));
-    pinTop = parseFloat(getComputedStyle(stage).top) || 0;
-    draw(true);
-  }
-  function draw(force) {
-    var k = nearest(current);
-    if (k < 0) return;
-    if (!force && k === drawn) return;
-    sload.hidden = true;
-    var im = bmp[k] || imgs[k], iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
-    var tall = H / W > 1.3;
-    var s = Math.min(W / iw, H / ih);
-    if (tall) s = Math.max(s, Math.min(W / iw * 1.08, H / ih));
-    var w = iw * s, h = ih * s;
-    ctx.drawImage(im, (W - w) / 2, (H - h) * (tall ? 0.2 : 0.5), w, h);  /* phones: sit higher, leaving room for the caption and the next cue */
-    drawn = k;
-  }
-  function update() {
-    var r = track.getBoundingClientRect();
-    var inView = r.top < window.innerHeight && r.bottom > 0;
-    if (inView && drawn < 0) { sload.hidden = false; if (!started) { near = true; pageLoaded = true; start(); } }
-    if (playing) return;  /* a NEXT jump is drawing the frames itself */
-    show(scrollFrame());
-  }
-  function show(fp) {
-    shown = fp;
-    var f = Math.round(fp);
-    for (var si = 0; si < segs.length; si++) {
-      var sa = segs[si].a, sz = si + 1 < segs.length ? segs[si + 1].a : N - 1;
-      segs[si].el.style.transform = 'scaleX(' + clamp01((fp - sa) / (sz - sa)).toFixed(4) + ')';
-    }
-    if (f !== current || keepHi < 0) { current = f; draw(false); keep(f - 5, f + 9); }
-    var idx = -1;
-    caps.forEach(function (c, i) {
-      var on = f >= +c.getAttribute('data-from') && f <= +c.getAttribute('data-to');
-      c.classList.toggle('on', on);
-      if (on) { idx = i; var st = c.getAttribute('data-step') + ' / 07'; if (stepEl.textContent !== st) stepEl.textContent = st; }
-    });
-    var nx = idx >= 0 ? caps[idx + 1] || null : null;
-    if (nx !== cueFor) {
-      cueFor = nx;
-      if (nx) { cueNum.textContent = nx.getAttribute('data-step'); cueJa.textContent = capTitle(nx, 'ja'); cueEn.textContent = capTitle(nx, 'en'); }
-    }
-    cue.classList.toggle('off', !nx);
-    if (f >= 16 && !window.__edexS2) { window.__edexS2 = 1; if (window.edexTrack) window.edexTrack('scroll/v2-02'); }
-    var last = f >= 150;
-    if (last && !window.__edexEnd) { window.__edexEnd = 1; if (window.edexTrack) window.edexTrack('scroll/v2-end'); }
-    skip.style.opacity = last ? 0 : 1;
-    skip.style.pointerEvents = last ? 'none' : 'auto';
-    skip.tabIndex = last ? -1 : 0;
-  }
-  function capTitle(c, l) {
-    var o = c.getAttribute('data-next-' + l);
-    if (o) return o;
-    var h = c.querySelector('h2.l-' + l) || c.querySelector('h2');
-    return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
-  }
-  /* NEXT: play the frames through to a third of the way into the next caption, at our own
-     pace. Safari's built-in smooth scroll is very fast and skipped frames, so the model
-     seemed to jerk. Each animation step recomputes the position from the frame number, so a
-     change in visible height (address bar) cannot leave the jump on the previous caption. */
-  var cueAnim = 0, playing = false, shown = 0;
-  function frameTop(fr) {  /* frame -> scroll position (the inverse of scrollFrame) */
-    var g = geo(), pin = window.scrollY + g.top;
-    if (fr < LEAD) return pin - (1 - fr / LEAD) * g.rise;
-    return pin + (fr - LEAD) / (N - 1 - LEAD) * g.span;
-  }
-  function settle(fr) {  /* put the real scroll position where the drawn frame is */
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, Math.round(frameTop(fr)));
-    document.documentElement.style.scrollBehavior = '';
-  }
-  function cueCancel() {
-    if (!cueAnim) return;
-    cancelAnimationFrame(cueAnim); cueAnim = 0;
-    if (playing) { playing = false; settle(shown); }
-    pathLo = 0; pathHi = -1;
-  }
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  cue.addEventListener('click', function () {
-    if (!cueFor) return;
-    var c = cueFor, a = +c.getAttribute('data-from'), z = +c.getAttribute('data-to');
-    /* data-stop = the frame that shows that caption best (from the render settings); otherwise a third in */
-    var to = c.hasAttribute('data-stop') ? +c.getAttribute('data-stop') : a + (z - a) * 0.35;
-    if (window.edexTrack) window.edexTrack('scroll/v2-cue/' + c.getAttribute('data-step'));
-    cueCancel();
-    var from = scrollFrame();
-    if (reduce) { window.scrollTo(0, Math.round(frameTop(to))); return; }
-    pathLo = Math.floor(Math.min(from, to)) - 1; pathHi = Math.ceil(Math.max(from, to)) + 1;
-    keep(keepLo, keepHi);
-    var dur = Math.min(Math.max(450 + Math.abs(to - from) * 40, 700), 1900), t0 = 0;
-    function step(now) {
-      if (!t0) { t0 = now; playing = true; }
-      var t = Math.min((now - t0) / dur, 1);
-      show(from + (to - from) * ease(t));
-      if (t < 1) { cueAnim = requestAnimationFrame(step); return; }
-      cueAnim = 0; playing = false;
-      settle(to);
-      pathLo = 0; pathHi = -1; keep(current - 5, current + 9);
-    }
-    var w0 = 0;
-    function wait(now) {
-      if (!w0) w0 = now;
-      if (pathReady() || now - w0 > 450) cueAnim = requestAnimationFrame(step);
-      else cueAnim = requestAnimationFrame(wait);
-    }
-    cueAnim = requestAnimationFrame(wait);
-  });
-  /* a finger or wheel during the jump means the visitor took over */
-  window.addEventListener('touchstart', cueCancel, { passive: true });
-  window.addEventListener('wheel', cueCancel, { passive: true });
-  skip.addEventListener('click', function (e) {
-    var t = document.getElementById('log');
-    if (!t) return;
-    e.preventDefault();
-    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  });
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; update(); });
-  }, { passive: true });
-  window.addEventListener('resize', function () { size(); update(); });
-  size(); update();
 })();
 </script>
 </body>
