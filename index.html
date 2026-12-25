@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-axis="out">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,6 +57,8 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 a { color: var(--fg); }
 html[data-lang="ja"] .l-en, html[data-lang="en"] .l-ja, html:not([data-lang]) .l-en { display: none !important; }
+/* AXIS stock switch: <html data-axis="out"> shows the sold-out buttons (.ax-out). When AXIS is back, change it to data-axis="in" in index.html and plaken.html. */
+html[data-axis="out"] .ax-in, html:not([data-axis="out"]) .ax-out { display: none !important; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .eyebrow { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
@@ -445,12 +447,18 @@ html { scroll-behavior: smooth; }
             <div class="full"><dt class="l-ja">重さ</dt><dt class="l-en">WEIGHT</dt><dd><span class="l-ja">約83 g</span><span class="l-en">≈ 83 g</span></dd></div>
           </dl>
           <a class="btn line wide" href="#structure"><span class="l-ja">AXISの構造を見る ↑</span><span class="l-en">See inside AXIS ↑</span></a>
-          <div class="l-ja">
+          <div class="ax-in l-ja">
             <a class="btn solid wide" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">購入する</a>
           </div>
-          <div class="l-en">
+          <div class="ax-in l-en">
             <a class="btn solid wide" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
           </div>
+          <p class="small ax-out l-ja" lang="ja">新デザインはEDEX Storeで売り切れです。FANKENに初期デザイン（旧V2）があります。国内にも発送します。</p>
+          <p class="small ax-out l-en" lang="en">The redesigned AXIS is sold out at EDEX Store. FANKEN has the first design, listed as “HOLLOW Frame V2H”.</p>
+          <a class="btn solid wide ax-out l-ja" href="https://fanken.jp/products/edex-plaken-hollow-v2h">FANKENで購入（初期デザイン）</a>
+          <a class="btn line wide ax-out l-ja" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">再入荷のお知らせ（EDEX Store）</a>
+          <a class="btn solid wide ax-out l-en" href="https://fanken.jp/en/products/edex-plaken-hollow-v2h">Buy at FANKEN (first design)</a>
+          <a class="btn line wide ax-out l-en" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">In Japan? Get a restock alert</a>
           <p class="small l-ja" lang="ja">¥5,500（税込）· 剣のみ、玉は付属しません</p>
           <p class="small l-en" lang="en">¥5,500 · ken only, no ball included</p>
           <p class="small l-ja" lang="ja">HOLLOW Frame V2 として発売し、PLAKEN AXIS に名前を変えました。形・重さ・遊び心地はV2と同じです。<a href="plaken.html#axis">AXISを見る</a></p>
@@ -523,7 +531,7 @@ html { scroll-behavior: smooth; }
     </div>
     <div class="shops l-ja">
       <a class="shop solid" href="https://edex-kendama.stores.jp/">
-        <span class="txt"><span class="where l-ja">日本国内</span><span class="name">EDEX Store</span><span class="desc">AXIS・FOCUS・ELLIPSE 各¥5,500（剣のみ）· 国内発送のみ · 送料¥940〜</span></span>
+        <span class="txt"><span class="where l-ja">日本国内</span><span class="name">EDEX Store</span><span class="desc ax-in">AXIS・FOCUS・ELLIPSE 各¥5,500（剣のみ）· 国内発送のみ · 送料¥940〜</span><span class="desc ax-out">FOCUS・ELLIPSE 各¥5,500（剣のみ・AXISは売り切れ）· 国内発送のみ · 送料¥940〜</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="shop line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">
