@@ -59,6 +59,7 @@ img { max-width: 100%; }
 a { color: var(--fg); }
 html[data-lang="ja"] .l-en, html[data-lang="en"] .l-ja, html:not([data-lang]) .l-en { display: none !important; }
 /* AXIS stock switch: <html data-axis="out"> shows the sold-out buttons (.ax-out). When AXIS is back, change it to data-axis="in" in index.html and plaken.html. */
+/* FANKEN's US price ($39.00 on 26 Dec 2026) is in the English text as "$39 USD". If it changes, replace it in index.html and plaken.html. */
 html[data-axis="out"] .ax-in, html:not([data-axis="out"]) .ax-out { display: none !important; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -343,7 +344,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       <dl class="facts">
         <div><dt class="l-ja">皿</dt><dt class="l-en">Cups</dt><dd><span class="l-ja">丸い</span><span class="l-en">Round</span></dd></div>
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">やや短い</span><span class="l-en">Slightly short</span></dd></div>
-        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">¥5,500 (ken only, no ball included)</span></dd></div>
+        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">About $39 USD in the US, ¥5,500 in Japan. Varies by country. (Ken only, no ball included)</span></dd></div>
       </dl>
       <div class="ln-buy ax-in l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">AXISを買う</a>
@@ -392,7 +393,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       <dl class="facts">
         <div><dt class="l-ja">皿</dt><dt class="l-en">Cups</dt><dd><span class="l-ja">丸い</span><span class="l-en">Round</span></dd></div>
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
-        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">¥5,500 (ken only, no ball included)</span></dd></div>
+        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">About $39 USD in the US, ¥5,500 in Japan. Varies by country. (Ken only, no ball included)</span></dd></div>
       </dl>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">FOCUSを買う</a>
@@ -427,7 +428,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       <dl class="facts">
         <div><dt class="l-ja">皿</dt><dt class="l-en">Cups</dt><dd><span class="l-ja">楕円</span><span class="l-en">Oval</span></dd></div>
         <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">Ken</dt><dd><span class="l-ja">長い</span><span class="l-en">Long</span></dd></div>
-        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">¥5,500 (ken only, no ball included)</span></dd></div>
+        <div class="full"><dt class="l-ja">価格</dt><dt class="l-en">Price</dt><dd><span class="l-ja">¥5,500（税込・剣のみ／玉は付属しません）</span><span class="l-en">About $39 USD in the US, ¥5,500 in Japan. Varies by country. (Ken only, no ball included)</span></dd></div>
       </dl>
       <div class="ln-buy l-ja">
         <a class="btn solid" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">ELLIPSEを買う</a>
@@ -532,11 +533,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     </div>
     <div class="shops l-en">
       <a class="shop solid" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">
-        <span class="txt"><span class="where">Worldwide</span><span class="name">FANKEN</span><span class="desc">Our partner shop in Japan, ships worldwide · ¥5,500 each</span></span>
+        <span class="txt"><span class="where">Worldwide</span><span class="name">FANKEN</span><span class="desc">Our partner shop in Japan, ships worldwide · about $39 USD each in the US, varies by country</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="shop line" href="https://edex-kendama.stores.jp/">
-        <span class="txt"><span class="where">In Japan</span><span class="name">EDEX Store</span><span class="desc">Ships within Japan only</span></span>
+        <span class="txt"><span class="where">In Japan</span><span class="name">EDEX Store</span><span class="desc">¥5,500 each · ships within Japan only</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -545,7 +546,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
       <li>EDEX Storeの送料は¥940〜¥1,460（お届け先の地域で変わります）。ご注文から2〜3日で発送します。</li>
     </ul>
     <ul class="buynote l-en" lang="en">
-      <li>¥5,500 each, tax included. Ken only: no ball (tama) is included. Comes with a string and a sticker.</li>
+      <li>FANKEN’s price depends on your country: about $39 USD each in the US (as of December 2026). Choose your country at FANKEN to see your price.</li>
+      <li>In Japan, ¥5,500 each, tax included.</li>
+      <li>Ken only: no ball (tama) is included. Comes with a string and a sticker.</li>
       <li>FANKEN ships from Japan to over 40 countries by EMS. Shipping is calculated at checkout, and any import duties or taxes are paid by the buyer.</li>
       <li>EDEX Store ships within Japan only. Shipping is ¥940–¥1,460 depending on the region.</li>
     </ul>
