@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-axis="out">
+<html lang="ja" data-axis="out" data-focus="out" data-ellipse="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -60,6 +60,8 @@ html[data-lang="ja"] .l-en, html[data-lang="en"] .l-ja, html:not([data-lang]) .l
 /* AXIS stock switch: <html data-axis="out"> shows the sold-out buttons (.ax-out). When AXIS is back, change it to data-axis="in" in index.html and plaken.html. */
 /* FANKEN's US price ($39.00 on 26 Dec 2026) is in the English text as "$39 USD". If it changes, replace it in index.html and plaken.html. */
 html[data-axis="out"] .ax-in, html:not([data-axis="out"]) .ax-out { display: none !important; }
+/* FOCUS and ELLIPSE stock at EDEX Store, set on <html> in index.html and plaken.html: data-focus="in" | "out"; data-ellipse="in" (on sale, no count) | "1" (one left) | "out" (sold out). */
+html[data-focus="out"] .fo-in, html:not([data-focus="out"]) .fo-out, html[data-ellipse="out"] .el-in, html:not([data-ellipse="out"]) .el-out, html:not([data-ellipse="1"]) .el-1 { display: none !important; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .eyebrow { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
@@ -425,9 +427,10 @@ html { scroll-behavior: smooth; }
             <div class="full"><dt class="l-ja">剣の長さ（2本とも）</dt><dt class="l-en">KEN LENGTH (BOTH)</dt><dd>168 mm</dd></div>
           </dl>
           <a class="btn line wide" href="plaken.html" data-lineup><span class="l-ja">3つのラインを見る</span><span class="l-en">See the three lines</span></a>
-          <div class="l-ja">
-            <a class="btn solid wide" href="https://edex-kendama.stores.jp/items">購入する</a>
-          </div>
+          <a class="btn solid wide el-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">ELLIPSEを購入する<span class="el-1">· 残り1本</span></a>
+          <a class="btn line wide el-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">ELLIPSE 売り切れ · 再入荷通知</a>
+          <a class="btn solid wide fo-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">FOCUSを購入する</a>
+          <a class="btn line wide fo-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">FOCUS 売り切れ · 再入荷通知</a>
           <div class="l-en">
             <a class="btn solid wide" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
           </div>
@@ -553,7 +556,7 @@ html { scroll-behavior: smooth; }
     </div>
     <div class="shops l-ja">
       <a class="shop solid" href="https://edex-kendama.stores.jp/">
-        <span class="txt"><span class="where l-ja">日本国内</span><span class="name">EDEX Store</span><span class="desc ax-in">AXIS・FOCUS・ELLIPSE 各¥5,500（剣のみ）· 国内発送のみ · 送料¥940〜</span><span class="desc ax-out">FOCUS・ELLIPSE 各¥5,500（剣のみ・AXISは売り切れ）· 国内発送のみ · 送料¥940〜</span></span>
+        <span class="txt"><span class="where l-ja">日本国内</span><span class="name">EDEX Store</span><span class="desc">ELLIPSE<span class="el-1">（残り1本）</span><span class="el-out">（売り切れ）</span>・FOCUS<span class="fo-out">（売り切れ）</span>・AXIS<span class="ax-out">（売り切れ）</span> 各¥5,500（剣のみ）· 国内発送のみ · 送料¥940〜</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="shop line" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">
@@ -567,7 +570,7 @@ html { scroll-behavior: smooth; }
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="shop line" href="https://edex-kendama.stores.jp/">
-        <span class="txt"><span class="where">IN JAPAN</span><span class="name">EDEX Store</span><span class="desc">¥5,500 each · ships within Japan only</span></span>
+        <span class="txt"><span class="where">IN JAPAN</span><span class="name">EDEX Store</span><span class="desc">ELLIPSE<span class="el-1"> (1 left)</span><span class="el-out"> (sold out)</span>, FOCUS<span class="fo-out"> (sold out)</span>, AXIS<span class="ax-out"> (sold out)</span> · ¥5,500 each · ships within Japan only</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
