@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
 <style>
-/* Layout: one long dark page. Real photo hero with shortcut links, then plain bands with normal scrolling: structure (rendered stills as faint watermarks), log, Tap Lab, buy, follow. Single dark look by choice, matching the product photos. */
+/* Layout: one long dark page. Real photo hero with shortcut links, then plain bands with normal scrolling: structure (rendered stills as faint watermarks), the three current models, Tap Lab. Past models are in log.html, buy, follow. Single dark look by choice, matching the product photos. */
 :root {
   --ground: #0a0a0a;
   --surface: #0f0f0f;
@@ -138,8 +138,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (max-width: 599px) { .jump { gap: 6px; padding-block: 6px; } .jump a { min-height: 32px; padding: 0 11px; font-size: 13px; } }
 html { scroll-behavior: smooth; }
 /* land section tops just below the pinned bar (bar is about 53px tall, 45px on phones) */
-.band, #lineup, #spec { scroll-margin-top: 64px; }
-@media (max-width: 599px) { .band, #lineup, #spec { scroll-margin-top: 54px; } }
+.band, #log { scroll-margin-top: 64px; }
+@media (max-width: 599px) { .band, #log { scroll-margin-top: 54px; } }
 
 /* structure: the stills from the old 3D scroll, kept as faint watermarks behind each point */
 .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -152,10 +152,6 @@ html { scroll-behavior: smooth; }
 .part p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.8; max-width: 34em; text-shadow: 0 0 12px rgba(15,15,15,0.9); }
 .part .num, .part h3 { text-shadow: 0 0 12px rgba(15,15,15,0.9); }
 .band .touch { margin: 0; color: var(--fg); font-weight: 500; }
-.getit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px; border: 1px solid var(--line-2); }
-.getit .h-en { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1; }
-.getit .price { margin: 6px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
-.getit .btns { flex: 0 1 auto; }
 
 /* bands */
 .band { border-top: 1px solid #222220; }
@@ -165,47 +161,34 @@ html { scroll-behavior: smooth; }
 .band h2 .h-ja { font-size: clamp(30px, 4vw, 48px); line-height: 1.25; }
 .intro { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
 
-/* log cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-.card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-width: 0; }
-.card.latest { border-color: var(--line-2); }
-.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; border-bottom: 1px solid var(--line); scrollbar-width: none; }
-.shots::-webkit-scrollbar { display: none; }
-.shots img { display: block; flex: 0 0 100%; width: 100%; height: auto; object-fit: contain; background: #000; scroll-snap-align: start; }
-.shots.wide img { aspect-ratio: 4 / 3; }
-.shots.tall img { aspect-ratio: 4 / 5; }
-.swipe { margin: 0; padding: 8px 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); border-bottom: 1px solid var(--line); }
-/* photo galleries: arrow buttons for mouse users (phones keep swiping) */
-.gallery { position: relative; }
-.gallery .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,242,240,0.35); background: rgba(10,10,10,0.6); color: var(--fg); font-family: var(--mono); font-size: 18px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; transition: opacity 0.2s, border-color 0.2s; }
-.gallery .nav:hover { border-color: var(--fg); }
-.gallery .nav.prev { left: 10px; }
-.gallery .nav.next { right: 10px; }
-.gallery .nav:disabled { opacity: 0; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) { .gallery .nav { display: flex; } }
-.card-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-.meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.date { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
-.badge { padding: 3px 8px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; }
-.badge.solid { background: var(--fg); color: var(--ground); }
-.badge.line { border: 1px solid var(--dim); color: var(--muted); letter-spacing: 0.06em; }
-.card h3 { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 700; font-size: 30px; line-height: 1.05; }
-.feats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--soft); }
-.feats li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; }
-.feats li::before { content: "—"; color: var(--dim); }
-.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.type { border: 1px solid var(--line-2); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-.type b { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 20px; line-height: 1.1; }
-.type b.l-ja { font-family: var(--body); font-weight: 700; font-size: 18px; line-height: 1.3; }
-.type .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
-.type .sub.l-ja { font-family: var(--body); font-size: 12px; letter-spacing: 0.06em; }
-.type .desc { font-size: 14px; line-height: 1.6; color: var(--soft); }
-.specs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.specs div { background: var(--surface); padding: 12px; }
-.specs div.full { grid-column: 1 / -1; }
-.specs dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
-.specs dt.l-ja { font-family: var(--body); letter-spacing: 0.06em; }
-.specs dd { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+/* worries and answers, right under the first screen */
+.qa { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.qa li { padding: 22px 0; border-top: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 6px; }
+.qa p { margin: 0; }
+.qa .q { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.qa .a { font-size: 18px; font-weight: 500; line-height: 1.65; max-width: 26em; text-wrap: balance; }
+@media (max-width: 759px) { .qa { grid-template-columns: minmax(0, 1fr); } .qa li { padding: 18px 0; } .qa .a { font-size: 17px; } }
+
+/* current models: photo beside text, one per row on phones, three across on wide screens. In Japanese, sold-out models go last (follows the stock switches). */
+.nows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.now { display: flex; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.now-img { flex: 0 0 min(38%, 160px); display: flex; align-items: center; background: #0f0f0f; }
+.now-img img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.now-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px 16px; }
+.now h3 { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 32px; line-height: 1; }
+.now p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.7; }
+.now p.small { font-size: 13px; color: var(--muted); }
+.now .btn { padding: 0 8px; font-size: 15px; }
+.now .more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--muted); font-size: 14px; text-decoration: none; }
+.now .more:hover { color: var(--fg); }
+html[data-lang="ja"][data-axis="out"] .now[data-k="axis"], html[data-lang="ja"][data-focus="out"] .now[data-k="focus"], html[data-lang="ja"][data-ellipse="out"] .now[data-k="ellipse"] { order: 1; }
+#lineup .wrap > .btn { align-self: flex-start; }
+@media (max-width: 959px) {
+  .nows { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .now .more { min-height: 36px; }
+  #lineup .wrap > .btn { align-self: stretch; }
+}
+
 .small { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .buynote { margin: 16px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .buynote li + li { margin-top: 4px; }
@@ -277,8 +260,7 @@ html { scroll-behavior: smooth; }
 <nav class="jumpbar" id="jump" aria-label="Page / ページ内">
   <div class="wrap jump">
     <a href="#structure"><span class="l-ja">構造</span><span class="l-en">Inside</span></a>
-    <a href="plaken.html" data-lineup><span class="l-ja">3つのライン</span><span class="l-en">The 3 lines</span></a>
-    <a href="#log"><span class="l-ja">開発ログ</span><span class="l-en">Dev log</span></a>
+    <a href="#lineup"><span class="l-ja">3つのライン</span><span class="l-en">The 3 lines</span></a>
     <a href="#tap"><span class="l-ja">Tap Lab</span><span class="l-en">Tap Lab</span></a>
     <a href="#buy"><span class="l-ja">購入</span><span class="l-en">Buy</span></a>
     <a href="#follow"><span class="l-ja">SNS・お問い合わせ</span><span class="l-en">Follow &amp; contact</span></a>
@@ -302,15 +284,47 @@ html { scroll-behavior: smooth; }
       <p class="lead l-ja" lang="ja">PLAKENは、木のけん玉をプラスチックで真似たものではありません。重さ、バランス、形。3Dプリントだからできるやり方で、遊んだときの感触から設計しています。</p>
       <p class="lead l-en" lang="en">PLAKEN isn’t a wooden kendama copied in plastic. We design how it plays, from weight and balance to shape, using what 3D printing makes possible.</p>
       <div class="btns l-ja">
-        <a class="btn solid" href="#buy">購入する</a>
+        <a class="btn solid" href="#lineup">購入する</a>
         <a class="btn line" href="https://www.instagram.com/edex_kendama">Instagramをフォロー</a>
       </div>
       <div class="btns l-en">
-        <a class="btn solid" href="#buy">Buy PLAKEN</a>
+        <a class="btn solid" href="#lineup">Buy PLAKEN</a>
         <a class="btn line" href="https://www.instagram.com/edex_kendama">Follow on Instagram</a>
       </div>
       <a class="newline" href="plaken.html" data-lineup><span><span class="l-ja">2026/11/23 FOCUS・ELLIPSE 発売、AXISは新デザインに →</span><span class="l-en">23 Nov 2026: FOCUS and ELLIPSE are out, and AXIS gets a new look →</span></span></a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title"><span class="h-ja l-ja" lang="ja" style="display:block"><span style="display:inline-block">こんなこと、</span><span style="display:inline-block">ありませんか？</span></span><span class="h-en l-en" lang="en" style="display:block">Sound familiar?</span></h2>
+    <ul class="qa">
+      <li>
+        <p class="q l-ja" lang="ja">買い替えたら、前と感覚が違う。</p>
+        <p class="q l-en" lang="en">A new ken never feels like the old one.</p>
+        <p class="a l-ja" lang="ja">同じデータからプリントするので、1本ごとの差が小さい。</p>
+        <p class="a l-en" lang="en">Every PLAKEN is printed from the same data, so there’s little difference from one to the next.</p>
+      </li>
+      <li>
+        <p class="q l-ja" lang="ja">使ううちに、重心がずれてきた。</p>
+        <p class="q l-en" lang="en">The balance drifts with use.</p>
+        <p class="a l-ja" lang="ja">皿胴と剣がひとつの部品。ゆるむ継ぎ目がないので、重心がずれにくい。</p>
+        <p class="a l-en" lang="en">The sarado and ken are one part. With no joint to work loose, the balance stays put.</p>
+      </li>
+      <li>
+        <p class="q l-ja" lang="ja">紐の交換が、めんどう。</p>
+        <p class="q l-en" lang="en">Changing the string is a chore.</p>
+        <p class="a l-ja" lang="ja">皿胴を外さず、2つの穴に通して結ぶだけ。早く替えられる。</p>
+        <p class="a l-en" lang="en">No sarado to take off. Thread the string through the two holes and tie it.</p>
+      </li>
+      <li>
+        <p class="q l-ja" lang="ja">紐の長さが、なかなか合わない。</p>
+        <p class="q l-en" lang="en">The string is never quite the right length.</p>
+        <p class="a l-ja" lang="ja">裏で紐の輪を引き出して、剣に巻いて締めるだけ。結び直さずに短くできる。</p>
+        <p class="a l-en" lang="en">Pull a loop at the back, wrap it around the ken and pull tight. It gets shorter, and the knot stays tied.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -364,164 +378,68 @@ html { scroll-behavior: smooth; }
         <p class="num">05 · Quick tune</p>
         <h3 class="h-ja l-ja" lang="ja">2つのストリングホール。</h3>
         <h3 class="h-en l-en" lang="en">Two string holes.</h3>
-        <p class="l-ja" lang="ja">まっすぐ抜ける穴と、斜めに抜ける穴。紐の長さを簡単に変えられる。</p>
-        <p class="l-en" lang="en">One runs straight through, one at an angle. Adjusting string length is easy.</p>
+        <p class="l-ja" lang="ja">まっすぐ抜ける穴と、斜めに抜ける穴。裏で紐の輪を引き出して、剣に巻いて締めるだけ。結び直さずに短くできる。</p>
+        <p class="l-en" lang="en">One runs straight through, one at an angle. Pull the string loop out at the back, wrap it around the ken and tighten. Shorter, with no retying.</p>
       </article>
     </div>
     <p class="touch l-ja" lang="ja">この先は、手に取って確かめて。</p>
     <p class="touch l-en" lang="en">The rest, you’ll have to feel for yourself.</p>
-    <div class="getit" id="lineup">
-      <div>
-        <p class="h-en">AXIS&nbsp;· FOCUS&nbsp;· ELLIPSE</p>
-        <p class="price l-ja" lang="ja">中の構造は3本とも同じ。各 ¥5,500（剣のみ・玉は付属しません）</p>
-        <p class="price l-en" lang="en">The same structure inside all three. About $39 USD each in the US, ¥5,500 in Japan (ken only, no ball included)</p>
-      </div>
-      <div class="btns l-ja">
-        <a class="btn solid" href="plaken.html" data-lineup>3つのラインを見る</a>
-        <a class="btn line" href="https://edex-kendama.stores.jp/items">購入する</a>
-      </div>
-      <div class="btns l-en">
-        <a class="btn solid" href="plaken.html" data-lineup>See the three lines</a>
-        <a class="btn line" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="band" id="log" aria-labelledby="log-title">
+<section class="band" id="lineup" aria-labelledby="now-title">
   <div class="wrap">
     <div class="intro">
-      <p class="eyebrow">Development log</p>
-      <h2 id="log-title"><span class="h-ja l-ja" lang="ja" style="display:block">これまでのモデル。</span><span class="h-en l-en" lang="en" style="display:block">Every version is an experiment.</span></h2>
-      <p class="lead l-ja" lang="ja">一度に変えるのはひとつだけ。遊んで、測って、良かったものを残す。</p>
-      <p class="lead l-en" lang="en">Change one thing. Play it. Measure it. Keep what works.</p>
+      <p class="eyebrow">PLAKEN · Lineup</p>
+      <h2 id="now-title"><span class="h-ja l-ja" lang="ja" style="display:block">今のモデルは3種類。</span><span class="h-en l-en" lang="en" style="display:block">Three to choose from.</span></h2>
+      <p class="lead l-ja" lang="ja">中の構造は3種類とも同じ。剣の長さと皿の形で、得意な技が変わります。<br>各¥5,500（税込・剣のみ、玉なし）。<br>剣先は直径10mm。穴がそれより大きい玉なら使えます。</p>
+      <p class="lead l-en" lang="en">The same structure inside all three. Ken length and cup shape change what each one does best. About $39 USD each in the US, ¥5,500 in Japan (ken only, no ball included). The spike is 10 mm wide, so any tama with a bigger hole will work.</p>
     </div>
-    <div class="cards">
-      <article class="card latest">
-        <div class="shots tall" tabindex="0" data-label-ja="PLAKEN FOCUS と ELLIPSE の写真。横にスクロールで続きを表示" data-label-en="PLAKEN FOCUS and ELLIPSE photos. Scroll sideways for more.">
-          <img src="img/plaken/focus-1.webp" width="900" height="1125" loading="lazy" data-alt-ja="PLAKEN FOCUS（正面）" data-alt-en="PLAKEN FOCUS, front" alt="">
-          <img src="img/plaken/ellipse-1.webp" width="900" height="1125" loading="lazy" data-alt-ja="PLAKEN ELLIPSE（正面）" data-alt-en="PLAKEN ELLIPSE, front" alt="">
-        </div>
-        <p class="swipe"><span class="l-ja">横にスワイプ → · 写真2枚</span><span class="l-en">SWIPE → · 2 PHOTOS</span></p>
-        <div class="card-body">
-          <div class="meta">
-            <p class="date"><span class="l-ja">2026.11.23 発売</span><span class="l-en">RELEASED 2026.11.23</span></p>
-          </div>
-          <p class="eyebrow">HOLLOW Frame</p>
-          <h3>PLAKEN FOCUS · ELLIPSE</h3>
-          <ul class="feats l-ja" lang="ja">
-            <li>構造はAXISと同じ HOLLOW Frame。剣の長さと皿の形が違う</li>
-            <li>FOCUS：剣が長く、皿は丸い。月面・止める技に強い</li>
-            <li>ELLIPSE：皿が楕円。ジャグリングで紐がややかかりにくい</li>
-          </ul>
-          <ul class="feats l-en" lang="en">
-            <li>The same HOLLOW Frame structure as AXIS, with a different ken length and cup shape</li>
-            <li>FOCUS: a longer ken and round cups, strong on Lunar and balance tricks</li>
-            <li>ELLIPSE: oval cups, so the string catches a little less when you juggle</li>
-          </ul>
-          <dl class="specs">
-            <div><dt class="l-ja">FOCUS 大皿・小皿</dt><dt class="l-en">FOCUS CUPS</dt><dd>51 mm</dd></div>
-            <div><dt class="l-ja">ELLIPSE 大皿・小皿</dt><dt class="l-en">ELLIPSE CUPS</dt><dd>51 × 47 mm</dd></div>
-            <div><dt class="l-ja">FOCUS 重さ</dt><dt class="l-en">FOCUS WEIGHT</dt><dd><span class="l-ja">約82.5 g</span><span class="l-en">≈ 82.5 g</span></dd></div>
-            <div><dt class="l-ja">ELLIPSE 重さ</dt><dt class="l-en">ELLIPSE WEIGHT</dt><dd><span class="l-ja">約81.5 g</span><span class="l-en">≈ 81.5 g</span></dd></div>
-            <div class="full"><dt class="l-ja">剣の長さ（2本とも）</dt><dt class="l-en">KEN LENGTH (BOTH)</dt><dd>168 mm</dd></div>
-          </dl>
-          <a class="btn line wide" href="plaken.html" data-lineup><span class="l-ja">3つのラインを見る</span><span class="l-en">See the three lines</span></a>
-          <a class="btn solid wide el-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">ELLIPSEを購入する<span class="left" data-left="ellipse" data-form="· 残り#本"></span></a>
-          <a class="btn line wide el-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">ELLIPSE 売り切れ · 再入荷通知</a>
-          <a class="btn solid wide fo-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">FOCUSを購入する<span class="left" data-left="focus" data-form="· 残り#本"></span></a>
-          <a class="btn line wide fo-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">FOCUS 売り切れ · 再入荷通知</a>
-          <div class="l-en">
-            <a class="btn solid wide" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
-          </div>
-          <p class="small l-ja" lang="ja">各¥5,500（税込）· 剣のみ、玉は付属しません</p>
-          <p class="small l-en" lang="en">About $39 USD each in the US, ¥5,500 in Japan. Varies by country. Ken only, no ball included.</p>
+    <div class="nows">
+      <article class="now" data-k="axis">
+        <a class="now-img" href="plaken.html#axis"><img src="img/plaken/lineup-axis.webp" width="600" height="1000" loading="lazy" alt="PLAKEN AXIS"></a>
+        <div class="now-body">
+          <h3>AXIS</h3>
+          <p class="l-ja" lang="ja">フリップが、いちばんしやすい。剣はやや短く、小柄で軽快。</p>
+          <p class="l-en" lang="en">The easiest of the three for flips. A slightly shorter ken, compact and nimble.</p>
+          <a class="btn solid ax-in l-ja" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">購入する<span class="left" data-left="axis" data-form="· 残り#本"></span></a>
+          <a class="btn line ax-out l-ja" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">売り切れ · 再入荷通知</a>
+          <p class="small ax-out l-ja" lang="ja">初期デザインは<a href="https://fanken.jp/products/edex-plaken-hollow-v2h">FANKENで買えます</a></p>
+          <a class="btn solid ax-in l-en" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
+          <a class="btn solid ax-out l-en" href="https://fanken.jp/en/products/edex-plaken-hollow-v2h">Buy at FANKEN</a>
+          <p class="small ax-out l-en" lang="en">First design, same shape and feel</p>
+          <a class="more" href="plaken.html#axis"><span class="l-ja">くわしく見る →</span><span class="l-en">See AXIS →</span></a>
         </div>
       </article>
-
-      <article class="card">
-        <div class="shots wide" tabindex="0" data-label-ja="HOLLOW Frame V2の写真。横にスクロールで続きを表示" data-label-en="HOLLOW Frame V2 photos. Scroll sideways for more.">
-          <img src="img/v2-stripe-tama.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V2（黒ライン）を玉の上にのせたところ" data-alt-en="HOLLOW Frame V2 with black stripes, balanced on its tama" alt="">
-          <img src="img/v2-detail.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V2の皿胴の寄り。ロゴとストリングホール、黒ラインの入ったTPUの皿" data-alt-en="HOLLOW Frame V2 close-up: the logo, a string hole and a TPU cup with its black stripe" alt="">
-        </div>
-        <p class="swipe"><span class="l-ja">横にスワイプ → · 写真2枚</span><span class="l-en">SWIPE → · 2 PHOTOS</span></p>
-        <div class="card-body">
-          <div class="meta">
-            <p class="date"><span class="l-ja">2026.09.19 発売</span><span class="l-en">RELEASED 2026.09.19</span></p>
-            <span class="badge line"><span class="l-ja">旧名 V2</span><span class="l-en">FORMERLY V2</span></span>
-          </div>
-          <p class="eyebrow">HOLLOW Frame V2</p>
-          <h3>PLAKEN AXIS</h3>
-          <ul class="feats l-ja" lang="ja">
-            <li>けん先にカテナリー曲線（ハードスパイク対策）</li>
-            <li>V1より滑らかな皿胴。風車で指が通る、剣軸へのつながり</li>
-            <li>フリップ・風車・月面を基準に、重さの置き場所を10回以上調整</li>
-          </ul>
-          <ul class="feats l-en" lang="en">
-            <li>Catenary-curve spike tip, shaped for hard spikes</li>
-            <li>Smoother sarado that flows into the shaft, for gunslinger</li>
-            <li>Weight placement tuned 10+ times around flip, gunslinger and moon</li>
-          </ul>
-          <dl class="specs" id="spec">
-            <div><dt class="l-ja">大皿</dt><dt class="l-en">BIG CUP</dt><dd>51 mm</dd></div>
-            <div><dt class="l-ja">小皿</dt><dt class="l-en">SMALL CUP</dt><dd>51 mm</dd></div>
-            <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">KEN LENGTH</dt><dd>165 mm</dd></div>
-            <div><dt class="l-ja">皿胴の幅</dt><dt class="l-en">SARADO WIDTH</dt><dd>75 mm</dd></div>
-            <div><dt class="l-ja">中皿の最大径</dt><dt class="l-en">BASE CUP (MAX)</dt><dd>42 mm</dd></div>
-            <div><dt class="l-ja">けん先の幅</dt><dt class="l-en">SPIKE WIDTH</dt><dd>10 mm</dd></div>
-            <div class="full"><dt class="l-ja">重さ</dt><dt class="l-en">WEIGHT</dt><dd><span class="l-ja">約83 g</span><span class="l-en">≈ 83 g</span></dd></div>
-          </dl>
-          <a class="btn line wide" href="#structure"><span class="l-ja">AXISの構造を見る ↑</span><span class="l-en">See inside AXIS ↑</span></a>
-          <div class="ax-in l-ja">
-            <a class="btn solid wide" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">購入する<span class="left" data-left="axis" data-form="· 残り#本"></span></a>
-          </div>
-          <div class="ax-in l-en">
-            <a class="btn solid wide" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
-          </div>
-          <p class="small ax-out l-ja" lang="ja">新デザインはEDEX Storeで売り切れです。FANKENに初期デザイン（旧V2）があります。国内にも発送します。</p>
-          <p class="small ax-out l-en" lang="en">The redesigned AXIS is sold out at EDEX Store. FANKEN has the first design, listed as “HOLLOW Frame V2H”.</p>
-          <a class="btn solid wide ax-out l-ja" href="https://fanken.jp/products/edex-plaken-hollow-v2h">FANKENで購入（初期デザイン）</a>
-          <a class="btn line wide ax-out l-ja" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">再入荷のお知らせ（EDEX Store）</a>
-          <a class="btn solid wide ax-out l-en" href="https://fanken.jp/en/products/edex-plaken-hollow-v2h">Buy at FANKEN (first design)</a>
-          <a class="btn line wide ax-out l-en" href="https://edex-kendama.stores.jp/items/6afb9146fa7c9db9d9661633">In Japan? Get a restock alert</a>
-          <p class="small l-ja" lang="ja">¥5,500（税込）· 剣のみ、玉は付属しません</p>
-          <p class="small l-en" lang="en">About $39 USD in the US, ¥5,500 in Japan. Varies by country. Ken only, no ball included.</p>
-          <p class="small l-ja" lang="ja">HOLLOW Frame V2 として発売し、PLAKEN AXIS に名前を変えました。形・重さ・遊び心地はV2と同じです。<a href="plaken.html#axis">AXISを見る</a></p>
-          <p class="small l-en" lang="en">Released as HOLLOW Frame V2 and renamed PLAKEN AXIS, with the same shape, weight and feel. <a href="plaken.html#axis">See AXIS</a></p>
+      <article class="now" data-k="focus">
+        <a class="now-img" href="plaken.html#focus"><img src="img/plaken/lineup-focus.webp" width="600" height="1000" loading="lazy" alt="PLAKEN FOCUS"></a>
+        <div class="now-body">
+          <h3>FOCUS</h3>
+          <p class="l-ja" lang="ja">月面や止める技に強い。長い剣と丸い皿。はじめてなら、これ。</p>
+          <p class="l-en" lang="en">Strong on Lunar and balance tricks. A longer ken and round cups. Start here if it’s your first.</p>
+          <a class="btn solid fo-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">購入する<span class="left" data-left="focus" data-form="· 残り#本"></span></a>
+          <a class="btn line fo-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8feeb0cf258c0f6cb2cd">売り切れ · 再入荷通知</a>
+          <p class="small fo-out l-ja" lang="ja"><a href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">FANKENでも扱っています</a><span class="el-in">。ジャグリング中心なら、ELLIPSEが今買えます</span></p>
+          <a class="btn solid l-en" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
+          <a class="more" href="plaken.html#focus"><span class="l-ja">くわしく見る →</span><span class="l-en">See FOCUS →</span></a>
         </div>
       </article>
-
-      <article class="card">
-        <div class="shots tall" tabindex="0" data-label-ja="HOLLOW Frame V1の写真。横にスクロールで続きを表示" data-label-en="HOLLOW Frame V1 photos. Scroll sideways for more.">
-          <img src="img/v1-front.webp" width="960" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1の正面" data-alt-en="HOLLOW Frame V1, front view" alt="">
-          <img src="img/v1-angle.webp" width="900" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1を斜めから。白黒の模様" data-alt-en="HOLLOW Frame V1, angled view showing the black and white pattern" alt="">
-          <img src="img/v1-top.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V1をけん先側の真上から" data-alt-en="HOLLOW Frame V1 seen from above, along the spike" alt="">
-          <img src="img/v1-float.webp" width="900" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1の大皿の寄り" data-alt-en="HOLLOW Frame V1, close-up of the big cup" alt="">
-        </div>
-        <p class="swipe"><span class="l-ja">横にスワイプ → · 写真4枚</span><span class="l-en">SWIPE → · 4 PHOTOS</span></p>
-        <div class="card-body">
-          <div class="meta">
-            <p class="date"><span class="l-ja">2026.05.26 発売</span><span class="l-en">RELEASED 2026.05.26</span></p>
-            <span class="badge line l-ja">STORESは売り切れ</span>
-          </div>
-          <h3>HOLLOW Frame V1</h3>
-          <ul class="feats l-ja" lang="ja">
-            <li>最初のPLAKEN</li>
-            <li>皿胴とけんが一体</li>
-            <li>えぐり形状の皿胴</li>
-          </ul>
-          <ul class="feats l-en" lang="en">
-            <li>The first PLAKEN</li>
-            <li>Sarado and ken in one piece</li>
-            <li>Scooped-out sarado</li>
-          </ul>
-          <a class="btn line wide" href="v1.html" data-v1link><span class="l-ja">V1の構造を見る（アーカイブ）</span><span class="l-en">See inside V1 (archive)</span></a>
-          <a class="btn line wide l-ja" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">FANKENで購入（白・黒）</a>
-          <a class="btn line wide l-en" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy V1 at FANKEN · white / black</a>
+      <article class="now" data-k="ellipse">
+        <a class="now-img" href="plaken.html#ellipse"><img src="img/plaken/lineup-ellipse.webp" width="600" height="1000" loading="lazy" alt="PLAKEN ELLIPSE"></a>
+        <div class="now-body">
+          <h3>ELLIPSE</h3>
+          <p class="l-ja" lang="ja">ジャグリングで、紐の引っかかりが気になる人へ。皿が楕円で、ややかかりにくい。</p>
+          <p class="l-en" lang="en">For when the string keeps catching as you juggle. Oval cups, so it catches a little less.</p>
+          <a class="btn solid el-in l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">購入する<span class="left" data-left="ellipse" data-form="· 残り#本"></span></a>
+          <a class="btn line el-out l-ja" href="https://edex-kendama.stores.jp/items/6afb8e3ec6c9301743c3e128">売り切れ · 再入荷通知</a>
+          <p class="small el-out l-ja" lang="ja"><a href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">FANKENでも扱っています</a></p>
+          <a class="btn solid l-en" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy at FANKEN</a>
+          <a class="more" href="plaken.html#ellipse"><span class="l-ja">くわしく見る →</span><span class="l-en">See ELLIPSE →</span></a>
         </div>
       </article>
     </div>
-    <a class="rowlink" href="https://note.com/edex_kendama"><span><span class="l-ja">開発の記録をnoteで読む</span><span class="l-en">Read the full log on note <span class="note">(Japanese)</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn line" href="plaken.html" data-lineup><span class="l-ja">3種類の違いとスペックを比べる</span><span class="l-en">Compare the three lines</span></a>
+    <a class="rowlink" id="log" href="log.html"><span><span class="l-ja">これまでのモデル <span class="note">· V1、旧V2</span></span><span class="l-en">Past models <span class="note">· V1 and V2</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -575,13 +493,13 @@ html { scroll-behavior: smooth; }
       </a>
     </div>
     <ul class="buynote l-ja" lang="ja">
-      <li>価格は各¥5,500（税込）。剣のみの販売で、玉は付属しません（付属品は糸とステッカー）。</li>
+      <li>価格は各¥5,500（税込）。剣のみの販売で、玉は付属しません（付属品は糸とステッカー）。剣先は直径10mm。穴がそれより大きい玉なら使えます。</li>
       <li>EDEX Storeの送料は¥940〜¥1,460（お届け先の地域で変わります）。ご注文から2〜3日で発送します。</li>
     </ul>
     <ul class="buynote l-en" lang="en">
       <li>FANKEN’s price depends on your country: about $39 USD each in the US (as of December 2026). The shop may open in Japanese yen, so choose your country there to see your price.</li>
       <li>In Japan, ¥5,500 each, tax included.</li>
-      <li>Ken only: no ball (tama) is included. Comes with a string and a sticker.</li>
+      <li>Ken only: no ball (tama) is included. The spike is 10 mm wide, so any tama with a bigger hole will work. Comes with a string and a sticker.</li>
       <li>FANKEN ships from Japan to over 40 countries by EMS. Shipping is calculated at checkout, and any import duties or taxes are paid by the buyer.</li>
       <li>EDEX Store ships within Japan only. Shipping is ¥940–¥1,460 depending on the region.</li>
     </ul>
@@ -638,7 +556,7 @@ html { scroll-behavior: smooth; }
   document.head.appendChild(s);
   var kinds = [[/stores\.jp/, 'buy-stores'], [/fanken\.jp/, 'buy-fanken'], [/instagram\.com/, 'follow-instagram'], [/^#spec$/, 'open-spec'],
                [/\/\/(www\.)?x\.com/, 'follow-x'], [/youtube\.com/, 'follow-youtube'], [/note\.com/, 'note'], [/^mailto:/, 'contact'],
-               [/tap-lab\.html/, 'open-taplab'], [/v1\.html/, 'open-v1'], [/orilab\.jp/, 'buy-apparel'], [/plaken\.html/, 'open-lineup']];
+               [/tap-lab\.html/, 'open-taplab'], [/log\.html/, 'open-log'], [/orilab\.jp/, 'buy-apparel'], [/plaken\.html/, 'open-lineup']];
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
@@ -654,7 +572,6 @@ html { scroll-behavior: smooth; }
 <script>
 (function () {
   var root = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- language ---------- */
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
@@ -663,11 +580,10 @@ html { scroll-behavior: smooth; }
     langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-alt-' + l + ']'), function (el) { el.alt = el.getAttribute('data-alt-' + l); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-label-' + l + ']'), function (el) { el.setAttribute('aria-label', el.getAttribute('data-label-' + l)); });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="log.html"]'), function (el) { el.setAttribute('href', 'log.html#' + l); });
     /* open Tap Lab in the same language as the site */
     Array.prototype.forEach.call(document.querySelectorAll('[data-taplab]'), function (el) { el.setAttribute('href', 'tap-lab.html#' + l); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-lineup]'), function (el) { el.setAttribute('href', 'plaken.html#' + l); });
-    /* the V1 archive page follows the same language */
-    Array.prototype.forEach.call(document.querySelectorAll('[data-v1link]'), function (el) { el.setAttribute('href', 'v1.html#' + l); });
   }
   langBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -677,31 +593,6 @@ html { scroll-behavior: smooth; }
       if (location.hash === '#en' || location.hash === '#ja') { try { history.replaceState(null, '', '#' + l); } catch (e) {} }
     });
   });
-  /* ---------- photo galleries: ← → buttons so mouse users can change photos ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.shots'), function (s) {
-    if (s.querySelectorAll('img').length < 2) return;
-    var wrap = document.createElement('div'); wrap.className = 'gallery';
-    s.parentNode.insertBefore(wrap, s); wrap.appendChild(s);
-    function button(dir) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'nav ' + (dir < 0 ? 'prev' : 'next');
-      b.setAttribute('data-label-ja', dir < 0 ? '前の写真' : '次の写真');
-      b.setAttribute('data-label-en', dir < 0 ? 'Previous photo' : 'Next photo');
-      b.innerHTML = '<span aria-hidden="true">' + (dir < 0 ? '←' : '→') + '</span>';
-      b.addEventListener('click', function () { s.scrollBy({ left: dir * s.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); });
-      wrap.appendChild(b);
-      return b;
-    }
-    var prev = button(-1), next = button(1);
-    function sync() {
-      var x = s.scrollLeft, end = s.scrollWidth - s.clientWidth - 2;
-      prev.disabled = x <= 2; next.disabled = x >= end;
-    }
-    s.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
-
   applyLang(root.getAttribute('data-lang') || 'ja');
 
 })();

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>これまでのモデル｜EDEX Kendama</title>
+<meta name="description" content="PLAKENのこれまでのモデル。HOLLOW Frame V1 と V2 の記録。Past PLAKEN models: HOLLOW Frame V1 and V2.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EDEX Kendama">
+<meta property="og:title" content="これまでのモデル｜EDEX Kendama">
+<meta property="og:description" content="PLAKENのこれまでのモデル。V1とV2の記録。">
+<meta property="og:url" content="https://edexkendama.com/log.html">
+<meta property="og:image" content="https://edexkendama.com/img/og-deepsea.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://edexkendama.com/log.html">
+<script>
+/* Language: fixed by URL (/en, /ja, #en, #ja) > saved choice > device language (ja -> Japanese, everything else -> English) */
+(function () {
+  var lang = null, h = (location.hash || '').slice(1).toLowerCase(), p = (location.pathname || '').toLowerCase();
+  if (/(^|\/)en(\/|$)/.test(p) || h === 'en') lang = 'en';
+  else if (/(^|\/)ja(\/|$)/.test(p) || h === 'ja') lang = 'ja';
+  if (!lang) { try { var s = localStorage.getItem('edex-lang'); if (s === 'en' || s === 'ja') lang = s; } catch (e) {} }
+  if (!lang) { var L = (navigator.languages && navigator.languages[0]) || navigator.language || ''; lang = /^ja\b/i.test(L) ? 'ja' : 'en'; }
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  --ground: #0a0a0a;
+  --surface: #0f0f0f;
+  --surface-2: #151515;
+  --line: #262624;
+  --line-2: #3a3a38;
+  --fg: #f2f2f0;
+  --soft: #cfcfcb;
+  --muted: #a3a3a0;
+  --dim: #6b6b68;
+  --display: "Archivo", "IBM Plex Sans JP", system-ui, sans-serif;
+  --body: "IBM Plex Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--ground); }
+body { margin: 0; color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: var(--fg); }
+html[data-lang="ja"] .l-en, html[data-lang="en"] .l-ja, html:not([data-lang]) .l-en { display: none !important; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+.h-en { font-family: var(--display); font-stretch: 75%; font-weight: 800; letter-spacing: -0.005em; text-wrap: balance; }
+.h-ja { font-family: var(--body); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; }
+.lead { margin: 0; color: var(--soft); max-width: 36em; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* header */
+.head { padding-block: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+.logo .mark { height: 36px; width: auto; display: block; }
+.logo .word { height: 13px; width: auto; display: block; }
+.head-r { display: flex; align-items: center; gap: 10px; }
+.taplink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid #333331; border-radius: 3px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.taplink:hover { border-color: var(--muted); }
+/* narrow phones: keep the full logo (mark + wordmark) and the buttons side by side without touching */
+.logo, .logo img { flex: none; }
+@media (max-width: 389px) { .logo { gap: 8px; } .logo .word { height: 11px; } .head { gap: 10px; } .head-r { gap: 6px; } .taplink { padding: 0 9px; } }
+@media (max-width: 339px) { .logo .word { height: 10px; } .head { gap: 6px; } .head-r { gap: 4px; } .taplink { padding: 0 6px; font-size: 12px; } .langs button { min-width: 40px; } }
+.langs { display: flex; gap: 2px; padding: 2px; border: 1px solid #333331; border-radius: 3px; }
+.langs button { font-family: var(--mono); font-size: 13px; min-width: 44px; min-height: 40px; border: 0; border-radius: 2px; background: transparent; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--fg); color: var(--ground); font-weight: 500; }
+
+/* buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 2px; text-decoration: none; font-weight: 700; text-align: center; line-height: 1.3; }
+.btn.solid { background: var(--fg); color: var(--ground); }
+.btn.line { border: 1px solid var(--fg); color: var(--fg); font-weight: 500; }
+.btn.wide { width: 100%; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+html { scroll-behavior: smooth; }
+
+/* bands */
+.band { border-top: 1px solid #222220; }
+.band > .wrap { padding-block: 64px; display: flex; flex-direction: column; gap: 28px; }
+.band h2 { margin: 0; }
+.band h2 .h-en { font-size: clamp(36px, 4.5vw, 60px); line-height: 1; }
+.band h2 .h-ja { font-size: clamp(30px, 4vw, 48px); line-height: 1.25; }
+.intro { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+
+.band:first-of-type { border-top: 1px solid var(--line); }
+.band > .wrap { padding-block: 48px 64px; }
+/* log cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; max-width: 900px; }
+.card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-width: 0; }
+.card.latest { border-color: var(--line-2); }
+.shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shots img { display: block; flex: 0 0 100%; width: 100%; height: auto; object-fit: contain; background: #000; scroll-snap-align: start; }
+.shots.wide img { aspect-ratio: 4 / 3; }
+.shots.tall img { aspect-ratio: 4 / 5; }
+.swipe { margin: 0; padding: 8px 20px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); border-bottom: 1px solid var(--line); }
+/* photo galleries: arrow buttons for mouse users (phones keep swiping) */
+.gallery { position: relative; }
+.gallery .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,242,240,0.35); background: rgba(10,10,10,0.6); color: var(--fg); font-family: var(--mono); font-size: 18px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; transition: opacity 0.2s, border-color 0.2s; }
+.gallery .nav:hover { border-color: var(--fg); }
+.gallery .nav.prev { left: 10px; }
+.gallery .nav.next { right: 10px; }
+.gallery .nav:disabled { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .gallery .nav { display: flex; } }
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.date { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+.badge { padding: 3px 8px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; }
+.badge.solid { background: var(--fg); color: var(--ground); }
+.badge.line { border: 1px solid var(--dim); color: var(--muted); letter-spacing: 0.06em; }
+.card h3 { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 700; font-size: 30px; line-height: 1.05; }
+.feats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--soft); }
+.feats li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; }
+.feats li::before { content: "—"; color: var(--dim); }
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.type { border: 1px solid var(--line-2); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.type b { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 20px; line-height: 1.1; }
+.type b.l-ja { font-family: var(--body); font-weight: 700; font-size: 18px; line-height: 1.3; }
+.type .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+.type .sub.l-ja { font-family: var(--body); font-size: 12px; letter-spacing: 0.06em; }
+.type .desc { font-size: 14px; line-height: 1.6; color: var(--soft); }
+.specs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.specs div { background: var(--surface); padding: 12px; }
+.specs div.full { grid-column: 1 / -1; }
+.specs dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+.specs dt.l-ja { font-family: var(--body); letter-spacing: 0.06em; }
+.specs dd { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+.small { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.buynote { margin: 16px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.buynote li + li { margin-top: 4px; }
+.rowlink { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 4px; border-bottom: 1px solid var(--line-2); text-decoration: none; color: var(--fg); font-weight: 500; }
+.rowlink .arrow { font-family: var(--mono); }
+.rowlink .note { color: var(--muted); font-weight: 400; }
+
+.foot { border-top: 1px solid #222220; }
+.foot .wrap { padding-block: 40px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.foot .stack { width: 140px; height: auto; display: block; }
+.foot .fine { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.foot .fine p { margin: 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.foot .fine .mono { font-family: var(--mono); letter-spacing: 0.06em; }
+
+.gc-note { display: none; } html.gc-on .gc-note:not(.l-en), html.gc-on[data-lang="en"] .gc-note.l-en { display: block; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap head">
+    <a class="logo" href="./" aria-label="EDEX Kendama">
+      <img class="mark" src="img/edex-mark-white.png" alt="">
+      <img class="word" src="img/edex-wordmark-white.png" alt="">
+    </a>
+    <div class="head-r">
+      <a class="taplink" href="./"><span class="l-ja">← トップ</span><span class="l-en">← Home</span></a>
+      <div class="langs" role="group" aria-label="Language / 言語">
+        <button type="button" data-set-lang="ja" lang="ja" aria-pressed="false">JP</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="band" aria-labelledby="log-title">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Development log</p>
+      <h1 id="log-title" style="margin:0"><span class="h-ja l-ja" lang="ja" style="display:block;font-size:clamp(30px,4vw,48px);line-height:1.25">これまでのモデル。</span><span class="h-en l-en" lang="en" style="display:block;font-size:clamp(36px,4.5vw,60px);line-height:1">Every version is an experiment.</span></h1>
+      <p class="lead l-ja" lang="ja">一度に変えるのはひとつだけ。遊んで、測って、良かったものを残す。</p>
+      <p class="lead l-en" lang="en">Change one thing. Play it. Measure it. Keep what works.</p>
+    </div>
+    <a class="rowlink" href="./#lineup"><span><span class="l-ja">今のモデルはこちら <span class="note">· AXIS、FOCUS、ELLIPSE</span></span><span class="l-en">Looking for today’s models? <span class="note">· AXIS, FOCUS, ELLIPSE</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <div class="cards">
+      <article class="card">
+        <div class="shots wide" tabindex="0" data-label-ja="HOLLOW Frame V2の写真。横にスクロールで続きを表示" data-label-en="HOLLOW Frame V2 photos. Scroll sideways for more.">
+          <img src="img/v2-stripe-tama.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V2（黒ライン）を玉の上にのせたところ" data-alt-en="HOLLOW Frame V2 with black stripes, balanced on its tama" alt="">
+          <img src="img/v2-detail.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V2の皿胴の寄り。ロゴとストリングホール、黒ラインの入ったTPUの皿" data-alt-en="HOLLOW Frame V2 close-up: the logo, a string hole and a TPU cup with its black stripe" alt="">
+        </div>
+        <p class="swipe"><span class="l-ja">横にスワイプ → · 写真2枚</span><span class="l-en">SWIPE → · 2 PHOTOS</span></p>
+        <div class="card-body">
+          <div class="meta">
+            <p class="date"><span class="l-ja">2026.09.19 発売</span><span class="l-en">RELEASED 2026.09.19</span></p>
+            <span class="badge line"><span class="l-ja">今のAXISの初期デザイン</span><span class="l-en">FIRST DESIGN OF AXIS</span></span>
+          </div>
+          <h3>HOLLOW Frame V2</h3>
+          <ul class="feats l-ja" lang="ja">
+            <li>けん先にカテナリー曲線（ハードスパイク対策）</li>
+            <li>V1より滑らかな皿胴。風車で指が通る、剣軸へのつながり</li>
+            <li>フリップ・風車・月面を基準に、重さの置き場所を10回以上調整</li>
+          </ul>
+          <ul class="feats l-en" lang="en">
+            <li>Catenary-curve spike tip, shaped for hard spikes</li>
+            <li>Smoother sarado that flows into the shaft, for gunslinger</li>
+            <li>Weight placement tuned 10+ times around flip, gunslinger and moon</li>
+          </ul>
+          <dl class="specs" id="spec">
+            <div><dt class="l-ja">大皿</dt><dt class="l-en">BIG CUP</dt><dd>51 mm</dd></div>
+            <div><dt class="l-ja">小皿</dt><dt class="l-en">SMALL CUP</dt><dd>51 mm</dd></div>
+            <div><dt class="l-ja">剣の長さ</dt><dt class="l-en">KEN LENGTH</dt><dd>165 mm</dd></div>
+            <div><dt class="l-ja">皿胴の幅</dt><dt class="l-en">SARADO WIDTH</dt><dd>75 mm</dd></div>
+            <div><dt class="l-ja">中皿の最大径</dt><dt class="l-en">BASE CUP (MAX)</dt><dd>42 mm</dd></div>
+            <div><dt class="l-ja">けん先の幅</dt><dt class="l-en">SPIKE WIDTH</dt><dd>10 mm</dd></div>
+            <div class="full"><dt class="l-ja">重さ</dt><dt class="l-en">WEIGHT</dt><dd><span class="l-ja">約83 g</span><span class="l-en">≈ 83 g</span></dd></div>
+          </dl>
+          <a class="btn line wide" href="plaken.html#axis"><span class="l-ja">今のAXISを見る</span><span class="l-en">See today’s AXIS</span></a>
+          <a class="btn line wide l-ja" href="https://fanken.jp/products/edex-plaken-hollow-v2h">FANKENで購入（初期デザイン）</a>
+          <a class="btn line wide l-en" href="https://fanken.jp/en/products/edex-plaken-hollow-v2h">Buy at FANKEN (first design)</a>
+          <p class="small l-ja" lang="ja">HOLLOW Frame V2 として発売し、PLAKEN AXIS に名前を変えました。2026/11/23からは新しいデザインです。形・重さ・遊び心地は同じで、違うのは見た目だけです。</p>
+          <p class="small l-en" lang="en">Released as HOLLOW Frame V2, then renamed PLAKEN AXIS. Since 23 Nov 2026 it has a new look. Shape, weight and feel are the same.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shots tall" tabindex="0" data-label-ja="HOLLOW Frame V1の写真。横にスクロールで続きを表示" data-label-en="HOLLOW Frame V1 photos. Scroll sideways for more.">
+          <img src="img/v1-front.webp" width="960" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1の正面" data-alt-en="HOLLOW Frame V1, front view" alt="">
+          <img src="img/v1-angle.webp" width="900" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1を斜めから。白黒の模様" data-alt-en="HOLLOW Frame V1, angled view showing the black and white pattern" alt="">
+          <img src="img/v1-top.webp" width="1200" height="900" loading="lazy" data-alt-ja="HOLLOW Frame V1をけん先側の真上から" data-alt-en="HOLLOW Frame V1 seen from above, along the spike" alt="">
+          <img src="img/v1-float.webp" width="900" height="1200" loading="lazy" data-alt-ja="HOLLOW Frame V1の大皿の寄り" data-alt-en="HOLLOW Frame V1, close-up of the big cup" alt="">
+        </div>
+        <p class="swipe"><span class="l-ja">横にスワイプ → · 写真4枚</span><span class="l-en">SWIPE → · 4 PHOTOS</span></p>
+        <div class="card-body">
+          <div class="meta">
+            <p class="date"><span class="l-ja">2026.05.26 発売</span><span class="l-en">RELEASED 2026.05.26</span></p>
+            <span class="badge line l-ja">STORESは売り切れ</span>
+          </div>
+          <h3>HOLLOW Frame V1</h3>
+          <ul class="feats l-ja" lang="ja">
+            <li>最初のPLAKEN</li>
+            <li>皿胴とけんが一体</li>
+            <li>えぐり形状の皿胴</li>
+          </ul>
+          <ul class="feats l-en" lang="en">
+            <li>The first PLAKEN</li>
+            <li>Sarado and ken in one piece</li>
+            <li>Scooped-out sarado</li>
+          </ul>
+          <a class="btn line wide" href="v1.html" data-v1link><span class="l-ja">V1の構造を見る（アーカイブ）</span><span class="l-en">See inside V1 (archive)</span></a>
+          <a class="btn line wide l-ja" href="https://fanken.jp/collections/edex-kendama-%E6%97%A5%E6%9C%AC">FANKENで購入（白・黒）</a>
+          <a class="btn line wide l-en" href="https://fanken.jp/en/collections/edex-kendama-%E6%97%A5%E6%9C%AC">Buy V1 at FANKEN · white / black</a>
+        </div>
+      </article>
+    </div>
+    <a class="rowlink" href="https://note.com/edex_kendama"><span><span class="l-ja">開発の記録をnoteで読む</span><span class="l-en">Read the full log on note <span class="note">(Japanese)</span></span></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img class="stack" src="img/edex-stack-white.png" alt="EDEX Kendama" width="426" height="480">
+    <div class="fine">
+      <p class="gc-note l-ja" lang="ja">訪問数は、クッキーを使わないアクセス解析（GoatCounter）で数えています。個人を特定する情報は集めていません。</p>
+      <p class="gc-note l-en" lang="en">Visits are counted with GoatCounter, which uses no cookies and collects no personal data.</p>
+      <p class="mono">edexkendama.com · © 2026 EDEX Kendama</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Visit counting with GoatCounter: no cookies, no personal data, and only on edexkendama.com.
+   Clicks on shop / SNS / Tap Lab links are counted as events named click/<what>/<where>/<lang>. */
+(function () {
+  var CODE = 'edexkendama';  /* GoatCounter site code (the part before .goatcounter.com). Empty = counting off. */
+  var on = !!CODE && location.hostname === 'edexkendama.com';
+  window.edexTrack = function (name) {
+    if (!on || !window.goatcounter || !window.goatcounter.count) return;
+    var lang = document.documentElement.getAttribute('data-lang') || 'ja';
+    window.goatcounter.count({ path: name + '/' + lang, title: name, event: true });
+  };
+  if (!on) return;
+  document.documentElement.classList.add('gc-on');
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + CODE + '.goatcounter.com/count');
+  document.head.appendChild(s);
+  var kinds = [[/stores\.jp/, 'buy-stores'], [/fanken\.jp/, 'buy-fanken'], [/instagram\.com/, 'follow-instagram'], [/^#spec$/, 'open-spec'],
+               [/\/\/(www\.)?x\.com/, 'follow-x'], [/youtube\.com/, 'follow-youtube'], [/note\.com/, 'note'], [/^mailto:/, 'contact'],
+               [/tap-lab\.html/, 'open-taplab'], [/v1\.html/, 'open-v1'], [/orilab\.jp/, 'buy-apparel'], [/plaken\.html/, 'open-lineup']];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href'), kind = null;
+    for (var i = 0; i < kinds.length; i++) if (kinds[i][0].test(href)) { kind = kinds[i][1]; break; }
+    if (!kind) return;
+    var sec = a.closest('section, nav, header, footer');
+    var where = sec ? (sec.id || (sec.className || '').split(' ')[0] || sec.tagName.toLowerCase()) : 'page';
+    window.edexTrack('click/' + kind + '/' + where);
+  }, true);
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- language ---------- */
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  function applyLang(l) {
+    root.setAttribute('data-lang', l); root.lang = l;
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-alt-' + l + ']'), function (el) { el.alt = el.getAttribute('data-alt-' + l); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-label-' + l + ']'), function (el) { el.setAttribute('aria-label', el.getAttribute('data-label-' + l)); });
+    /* the V1 archive page follows the same language */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-v1link]'), function (el) { el.setAttribute('href', 'v1.html#' + l); });
+  }
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-set-lang');
+      applyLang(l);
+      try { localStorage.setItem('edex-lang', l); } catch (e) {}
+      if (location.hash === '#en' || location.hash === '#ja') { try { history.replaceState(null, '', '#' + l); } catch (e) {} }
+    });
+  });
+  /* ---------- photo galleries: ← → buttons so mouse users can change photos ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.shots'), function (s) {
+    if (s.querySelectorAll('img').length < 2) return;
+    var wrap = document.createElement('div'); wrap.className = 'gallery';
+    s.parentNode.insertBefore(wrap, s); wrap.appendChild(s);
+    function button(dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nav ' + (dir < 0 ? 'prev' : 'next');
+      b.setAttribute('data-label-ja', dir < 0 ? '前の写真' : '次の写真');
+      b.setAttribute('data-label-en', dir < 0 ? 'Previous photo' : 'Next photo');
+      b.innerHTML = '<span aria-hidden="true">' + (dir < 0 ? '←' : '→') + '</span>';
+      b.addEventListener('click', function () { s.scrollBy({ left: dir * s.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); });
+      wrap.appendChild(b);
+      return b;
+    }
+    var prev = button(-1), next = button(1);
+    function sync() {
+      var x = s.scrollLeft, end = s.scrollWidth - s.clientWidth - 2;
+      prev.disabled = x <= 2; next.disabled = x >= end;
+    }
+    s.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  applyLang(root.getAttribute('data-lang') || 'ja');
+
+})();
+</script>
+</body>
+</html>
