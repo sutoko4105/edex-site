@@ -121,7 +121,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   .hero h1 .h-ja { font-size: clamp(27px, 7.7vw, 38px); }
   .hero h1 .h-en { font-size: clamp(36px, 10.4vw, 54px); }
   .hero .lead { font-size: 15px; }
+  .hero .lead { order: 1; } .hero .newline { order: 2; }  /* phones: the buy button comes right after the headline, so it always fits the first screen */
   @media (max-height: 780px) { .dive { width: min(100vw, 480px); margin-bottom: calc(min(100vw, 480px) * -.31); } }
+  @media (max-height: 600px) { .dive { width: 80vw; margin-bottom: -24.8vw; } }
   .hero .btns { flex-wrap: nowrap; } .hero .btn { flex: 1 1 0; padding: 0 6px; font-size: 14px; letter-spacing: 0; } .hero .btn.line { flex-grow: 1.25; }
 }
 
